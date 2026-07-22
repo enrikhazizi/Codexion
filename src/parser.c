@@ -6,7 +6,7 @@
 /*   By: ehazizi <ehazizi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/17 23:22:09 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/17 23:53:52 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/07/22 20:15:11 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,10 @@ t_arg arguments(char **arg_str)
     args.burnout = atoi(arg_str[2]);
     args.compile = atoi(arg_str[3]);
     args.debug = atoi(arg_str[4]);
-    args.compiles_required = atoi(arg_str[5]);
-    args.dongle_cooldown = atoi(arg_str[6]);
-    args.scheduler = arg_str[7];
+    args.refactor = atoi(arg_str[5]);
+    args.compiles_required = atoi(arg_str[6]);
+    args.dongle_cooldown = atoi(arg_str[7]);
+    args.scheduler = arg_str[8];
 
     return (args);
 }
@@ -49,20 +50,23 @@ int parse_args(int ac, char **av)
 {
     int i;
 
-    if (ac != 9)
+    if (ac != 10)
     {
         fprintf(stderr, "Usage: ./codexion n burnout compile debug "
             "refactor compiles cooldown scheduler\n");
         return (1);
     }
     i = 1;
-    while (i < 8)
+    while (i < 9)
     {
         if (!is_pos_num(av[i]))
             return (1);
         i++;
     }
-    if (strcmp("EDF", av[8]) != 0 && strcmp("FIFO", av[8]) != 0)
-        return (1);
+    if (strcmp("EDF", av[9]) != 0 && strcmp("FIFO", av[9]) != 0)
+    {   
+        fprintf(stderr, "Error: Input valid strategy\n");
+        return(1);
+    }
     return (0);
 }

@@ -5,6 +5,8 @@ pthread_t *init_coders(t_arg arg)
     pthread_t *coders;
 
     coders = malloc(sizeof(pthread_t) * arg.n_coders);
+    if (!coders)
+        return (NULL);
     return (coders);
 }
 
@@ -14,6 +16,8 @@ pthread_mutex_t *init_mutex(t_arg arg)
     int i;
 
     dongles = malloc(sizeof(pthread_mutex_t) * arg.n_dongles);
+    if (!dongles)
+        return (NULL);
     i = 0;
     while(i < arg.n_dongles)
     {
@@ -22,4 +26,36 @@ pthread_mutex_t *init_mutex(t_arg arg)
     }
     
     return (dongles);
+}
+
+
+int create_threads(t_arg *args, pthread_t *coders, t_thread *data)
+{
+    long t;
+    int rc;
+
+    t = 0;
+    while(t < args->n_coders)
+    {
+        data[t].thread_id = t;
+        data[t].arg = args;
+        rc = pthread_create(&coders[t], NULL, debugging, &data[t]);
+        if (rc)
+            return (1);
+        t++;
+    }
+    return 0;
+}
+
+int join_threads(pthread_t *coders, int n_coders)
+{
+    int i;
+
+    i = 0;
+    while (i < n_coders)
+    {
+        pthread_join(coders[i], NULL);
+        i++;
+    }
+    return (0);
 }
