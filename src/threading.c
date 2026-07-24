@@ -29,7 +29,7 @@ pthread_mutex_t *init_mutex(t_arg arg)
 }
 
 
-int create_threads(t_arg *args, pthread_t *coders, t_thread *data)
+int create_threads(t_arg *args, pthread_t *coders, t_thread *data, pthread_mutex_t *logging)
 {
     long t;
     int rc;
@@ -40,7 +40,8 @@ int create_threads(t_arg *args, pthread_t *coders, t_thread *data)
 
         data[t].thread_id = t;
         data[t].arg = args;
-        rc = pthread_create(&coders[t], NULL, debugging, &data[t]);
+        data[t].logging = logging;
+        rc = pthread_create(&coders[t], NULL, main_function, &data[t]);
         if (rc)
             return (1);
         t++;

@@ -36,6 +36,7 @@ typedef struct s_thread
     int thread_id;
     struct timespec start;
     t_arg *arg;
+    pthread_mutex_t *logging;
 }t_thread;
 
 // Parser function
@@ -47,12 +48,11 @@ pthread_t *init_coders(t_arg arg);
 pthread_mutex_t *init_mutex(t_arg arg);
 
 // Main function
-int create_threads(t_arg *args, pthread_t *coders, t_thread *data);
+int create_threads(t_arg *args, pthread_t *coders, t_thread *data, pthread_mutex_t *logging);
 int join_threads(pthread_t *coders, int n_coders);
 
 
 //Processes 
-void *debugging(void *data);
 
-
+void *main_function(void *data);
 #endif
