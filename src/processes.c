@@ -1,6 +1,32 @@
 #include "codexion.h"
 
+void compile(t_thread *tid)
+{
+    struct timespec now;
+    long            elapsed_ms;
+    pthread_mutex_t cooldown;
 
+    pthread_mutex_init(&cooldown, NULL);
+    elapsed_ms = 0;
+
+    // lock the cooldown
+    pthread_mutex_lock(&cooldown);
+
+    pthread_mutex_lock(&tid->dongle_left);
+    pthread_mutex_lock(&tid->dongle_right);
+
+    clock_gettime(CLOCK_MONOTONIC, &now);
+    elapsed_ms = (now.tv_sec - tid->start.tv_sec) * 1000 + (now.tv_nsec - tid->start.tv_nsec) / 1000000;
+    
+    printf("%ld %d, is compiling\n", elapsed_ms, tid->thread_id);
+    pthread_mutex_unlock(&tid->dongle_left);
+    pthread_mutex_unlock(&tid->dongle_right);
+    // Start cooldown
+    usleep(tid->arg->dongle_cooldown);
+    pthread_mutex_unlock(&cooldown);
+    
+    return ; 
+}
 
 void debugging(t_thread *tid)
 {
@@ -40,6 +66,7 @@ void *main_function(void *data)
 
     
     pthread_mutex_lock(tid->logging);
+    compile(tid);
     debugging(tid);
     refactoring(tid);
     pthread_mutex_unlock(tid->logging);

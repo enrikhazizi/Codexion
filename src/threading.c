@@ -29,19 +29,25 @@ pthread_mutex_t *init_mutex(t_arg arg)
 }
 
 
-int create_threads(t_arg *args, pthread_t *coders, t_thread *data, pthread_mutex_t *logging)
+int create_threads(t_arg *args,t_tabel *coders, t_thread *data, pthread_mutex_t *logging)
 {
     long t;
     int rc;
 
     t = 0;
-    while(t <= args->n_coders)
+    while(t < args->n_coders)
     {
 
         data[t].thread_id = t;
         data[t].arg = args;
         data[t].logging = logging;
-        rc = pthread_create(&coders[t], NULL, main_function, &data[t]);
+        if (t == 0)
+            data[t].dongle_left = coders->dongles[args->n_dongles - 1];
+        else
+            data[t].dongle_left = coders->dongles[t - 1];
+        
+        data[t].dongle_right = coders->dongles[t];
+        rc = pthread_create(&coders->coders[t], NULL, main_function, &data[t]);
         if (rc)
             return (1);
         t++;
@@ -54,7 +60,7 @@ int join_threads(pthread_t *coders, int n_coders)
     int i;
 
     i = 0;
-    while (i <= n_coders)
+    while (i < n_coders)
     {
         pthread_join(coders[i], NULL);
         i++;
