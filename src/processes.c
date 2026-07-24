@@ -72,10 +72,13 @@ void *main_function(void *data)
 
     tid = (t_thread *) data;
 
-
-    compile(tid);
-    debugging(tid);
-    refactoring(tid);
-
+    while(tid->completed_compiles != tid->arg->compiles_required)
+    {
+        compile(tid);
+        tid->completed_compiles++;
+        debugging(tid);
+        refactoring(tid);
+    }
+    printf("Thread %d done, Compilation done %d\n", tid->thread_id, tid->completed_compiles);
     pthread_exit(NULL);
 }

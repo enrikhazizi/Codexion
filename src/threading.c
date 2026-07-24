@@ -41,6 +41,7 @@ int create_threads(t_arg *args,t_tabel *coders, t_thread *data, pthread_mutex_t 
         data[t].thread_id = t;
         data[t].arg = args;
         data[t].logging = logging;
+        data[t].completed_compiles = 0;
         if (t == 0)
             data[t].dongle_left = &coders->dongles[args->n_dongles - 1];
         else

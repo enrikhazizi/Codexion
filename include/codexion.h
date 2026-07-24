@@ -34,6 +34,7 @@ typedef struct s_table
 typedef struct s_thread
 {
     int thread_id;
+    int completed_compiles;
     struct timespec start;
     t_arg *arg;
     pthread_mutex_t *logging;
