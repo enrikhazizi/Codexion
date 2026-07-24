@@ -35,8 +35,9 @@ int create_threads(t_arg *args, pthread_t *coders, t_thread *data)
     int rc;
 
     t = 0;
-    while(t < args->n_coders)
+    while(t <= args->n_coders)
     {
+
         data[t].thread_id = t;
         data[t].arg = args;
         rc = pthread_create(&coders[t], NULL, debugging, &data[t]);
@@ -52,7 +53,7 @@ int join_threads(pthread_t *coders, int n_coders)
     int i;
 
     i = 0;
-    while (i < n_coders)
+    while (i <= n_coders)
     {
         pthread_join(coders[i], NULL);
         i++;

@@ -50,20 +50,20 @@ int parse_args(int ac, char **av)
 {
     int i;
 
-    if (ac != 10)
+    if (ac != 9)
     {
         fprintf(stderr, "Usage: ./codexion n burnout compile debug "
             "refactor compiles cooldown scheduler\n");
         return (1);
     }
     i = 1;
-    while (i < 9)
+    while (i < 7)
     {
         if (!is_pos_num(av[i]))
             return (1);
         i++;
     }
-    if (strcmp("EDF", av[9]) != 0 && strcmp("FIFO", av[9]) != 0)
+    if (strcmp("EDF", av[8]) != 0 && strcmp("FIFO", av[8]) != 0)
     {   
         fprintf(stderr, "Error: Input valid strategy\n");
         return(1);

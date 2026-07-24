@@ -24,11 +24,11 @@ typedef struct s_arg
     char *scheduler;
 }t_arg;
 
-typedef struct s_table
-{
-    pthread_t *coders;
-    // pthread_mutex_t *dongles;
-}t_tabel;
+// typedef struct s_table
+// {
+//     pthread_t *coders;
+//     // pthread_mutex_t *dongles;
+// }t_tabel;
 
 // Structer for thread data
 typedef struct s_thread
