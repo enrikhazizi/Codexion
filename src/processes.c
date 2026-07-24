@@ -23,7 +23,7 @@ void refactoring(t_thread *tid)
     long            elapsed_ms;
 
     elapsed_ms = 0;
-    usleep(tid->arg->debug);
+    usleep(tid->arg->refactor);
     clock_gettime(CLOCK_MONOTONIC, &now);
     elapsed_ms = (now.tv_sec - tid->start.tv_sec) * 1000 + (now.tv_nsec - tid->start.tv_nsec) / 1000000;
     
