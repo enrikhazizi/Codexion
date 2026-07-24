@@ -42,11 +42,11 @@ int create_threads(t_arg *args,t_tabel *coders, t_thread *data, pthread_mutex_t 
         data[t].arg = args;
         data[t].logging = logging;
         if (t == 0)
-            data[t].dongle_left = coders->dongles[args->n_dongles - 1];
+            data[t].dongle_left = &coders->dongles[args->n_dongles - 1];
         else
-            data[t].dongle_left = coders->dongles[t - 1];
+            data[t].dongle_left = &coders->dongles[t - 1];
         
-        data[t].dongle_right = coders->dongles[t];
+        data[t].dongle_right = &coders->dongles[t];
         rc = pthread_create(&coders->coders[t], NULL, main_function, &data[t]);
         if (rc)
             return (1);

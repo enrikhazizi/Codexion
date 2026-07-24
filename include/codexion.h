@@ -37,8 +37,8 @@ typedef struct s_thread
     struct timespec start;
     t_arg *arg;
     pthread_mutex_t *logging;
-    pthread_mutex_t dongle_left;
-    pthread_mutex_t dongle_right;
+    pthread_mutex_t *dongle_left;
+    pthread_mutex_t *dongle_right;
 
 }t_thread;
 
