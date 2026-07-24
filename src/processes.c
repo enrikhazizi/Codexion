@@ -39,10 +39,10 @@ void *main_function(void *data)
     tid = (t_thread *) data;
 
     
-    pthread_mutex_lock(&tid->logging);
+    pthread_mutex_lock(tid->logging);
     debugging(tid);
     refactoring(tid);
-    pthread_mutex_unlock(&tid->logging);
+    pthread_mutex_unlock(tid->logging);
 
     pthread_exit(NULL);
 }
