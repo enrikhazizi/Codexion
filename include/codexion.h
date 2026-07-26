@@ -10,6 +10,13 @@
 #include <unistd.h>
 #include <time.h>
 
+// structer to keep time managment easier
+typedef struct s_time 
+{
+    struct timespec start;
+    struct timespec end;
+}t_time;
+
 // structer to store argument values
 typedef struct s_arg
 {
@@ -23,6 +30,7 @@ typedef struct s_arg
     int dongle_cooldown;
     char *scheduler;
 }t_arg;
+
 
 typedef struct s_table
 {
