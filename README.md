@@ -70,22 +70,3 @@ src/parser.c         # argument parsing and validation
 src/threading.c      # thread and mutex initialization
 src/processes.c      # coder activity loop (compile, debug, refactor)
 ```
-
-## Naming conventions
-
-This project follows a simple 42-style naming scheme:
-
-| Kind              | Pattern              | Example                          |
-|-------------------|----------------------|----------------------------------|
-| Struct tag        | `s_<name>`           | `s_table`, `s_thread`            |
-| Typedef alias     | `t_<name>`           | `t_table`, `t_arg`               |
-| Functions         | `snake_case`         | `create_threads`, `parse_args`   |
-| Variables         | `snake_case`         | `thread_id`, `dongle_left`       |
-| Mutex pointers    | descriptive + `_`    | `dongle_left`, `logging`         |
-
-Guidelines:
-
-- Type names use the `t_` prefix; struct tags use `s_`.
-- Names describe role, not type: `table` not `t_table_var`.
-- One concept, one name: `t_table` holds coders and dongles; the variable is `table`.
-- Avoid abbreviations unless they are project terms (`arg`, `ms` in comments).
