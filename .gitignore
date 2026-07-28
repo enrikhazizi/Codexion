@@ -1,0 +1,8 @@
+# Build artifacts
+*.o
+codexion
+
+# Editor / OS
+.vscode/
+*.swp
+.DS_Store
