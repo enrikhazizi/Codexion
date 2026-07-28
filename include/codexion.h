@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 00:00:12 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/27 00:00:12 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/07/28 18:40:27 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # define _XOPEN_SOURCE 600
 # define _POSIX_C_SOURCE 199309L
+# define MAX 100
 # include <stdio.h>
 # include <string.h>
 # include <stdlib.h>
@@ -29,6 +30,13 @@ typedef struct s_time
 	struct timespec	end;
 }	t_time;
 // Structure to store argument values
+
+typedef struct s_heap
+{
+	int	heap[MAX];
+	int	size; 
+} t_heap;
+
 typedef struct s_arg
 {
 	int		n_coders;
@@ -54,10 +62,13 @@ typedef struct s_thread
 	int				completed_compiles;
 	struct timespec	start;
 	t_arg			*arg;
-	pthread_mutex_t	*logging;
+	pthread_mutex_t	logging;
 	pthread_mutex_t	*dongle_left;
 	pthread_mutex_t	*dongle_right;
 }	t_thread;
+
+// Priority queue
+t_heap	*init_heap();
 
 // Parser function
 t_arg			arguments(char **arg_str);
@@ -67,7 +78,7 @@ pthread_t		*init_coders(t_arg arg);
 pthread_mutex_t	*init_mutex(t_arg arg);
 // Main function
 int				create_threads(t_arg *args, t_table *table,
-					t_thread *data, pthread_mutex_t *logging);
+					t_thread *data);
 int				join_threads(pthread_t *coders, int n_coders);
 // Process functions
 void			*main_function(void *data);

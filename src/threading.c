@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:51:14 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/26 23:51:14 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/07/28 18:42:02 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ pthread_t	*init_coders(t_arg arg)
 		return (NULL);
 	return (coders);
 }
+
 
 pthread_mutex_t	*init_mutex(t_arg arg)
 {
@@ -40,7 +41,7 @@ pthread_mutex_t	*init_mutex(t_arg arg)
 }
 
 int	create_threads(t_arg *args, t_table *table,
-	t_thread *data, pthread_mutex_t *logging)
+	t_thread *data)
 {
 	long	t;
 	int		rc;
@@ -50,7 +51,7 @@ int	create_threads(t_arg *args, t_table *table,
 	{
 		data[t].thread_id = t;
 		data[t].arg = args;
-		data[t].logging = logging;
+		pthread_mutex_init(&data[t].logging, NULL);
 		data[t].completed_compiles = 0;
 		if (t == 0)
 			data[t].dongle_left = &table->dongles[args->n_dongles - 1];

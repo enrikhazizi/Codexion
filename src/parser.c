@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:51:04 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/26 23:51:04 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/07/28 17:44:36 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ int	parse_args(int ac, char **av)
 	i = 1;
 	while (i < 8)
 	{
-		if (!is_pos_num(av[i]))
+		if (is_pos_num(av[i]))
 			return (1);
 		i++;
 	}

@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:54 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/26 23:50:54 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/07/28 18:16:12 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int main(int ac, char *av[])
 	t_thread		*data;
 	t_table			table;
 	struct timespec	program_start;
-	pthread_mutex_t	logging;
+	t_heap			queue;
 	int				i;
 
 	// Parse arguments into correct format    
@@ -28,7 +28,7 @@ int main(int ac, char *av[])
 	else
 		return (-1);
 	// Init mutex and threads
-	pthread_mutex_init(&logging, NULL);
+
 	table.coders = init_coders(args);
 	table.dongles = init_mutex(args);
 	
@@ -45,7 +45,7 @@ int main(int ac, char *av[])
 		i++;
 	}
 	// Create and join threads
-	create_threads(&args, &table, data, &logging);
+	create_threads(&args, &table, data);
 	join_threads(table.coders, args.n_coders);
 	i = 0;
 	while (i < args.n_dongles)
@@ -57,4 +57,5 @@ int main(int ac, char *av[])
 	free(table.dongles);
 	free(data);
 	pthread_exit(NULL);
+	return (1);
 }
