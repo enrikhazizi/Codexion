@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:54 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/28 18:16:12 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/07/29 21:21:06 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,8 @@ int main(int ac, char *av[])
 		args = arguments(av);
 	else
 		return (-1);
-	// Init mutex and threads
+	
+		// Init mutex and threads
 	init_heap(&queue, args.n_coders);
 	table.coders = init_coders(args);
 	table.dongles = init_mutex(args);
@@ -37,17 +38,18 @@ int main(int ac, char *av[])
 	data = malloc(sizeof(t_thread) * args.n_coders);
 	if (!data)
 		return (0);
+	
 	// Start program timer
 	clock_gettime(CLOCK_MONOTONIC, &program_start);
 	i = 0;
 	while (i < args.n_coders)
 	{
-		data[i].start = program_start;
+		data[i].program_start = program_start;
 		i++;
 	}
 	// Create and join threads
 	create_threads(&args, &table, data);
-	join_threads(table.coders, args.n_coders);
+	join_threads(&table, args.n_coders);
 	i = 0;
 	while (i < args.n_dongles)
 	{

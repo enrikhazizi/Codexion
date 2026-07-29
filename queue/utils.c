@@ -17,19 +17,24 @@ void	init_heap(t_heap *queue, int size)
 		return ;
 }
 
+
 void print_log(t_thread *tid, char *msg)
 {	
-	struct timespec	now;
-	long			elapsed_ms;
-	
-	elapsed_ms = 0;
+
 	pthread_mutex_lock(tid->logging);
 	if (!tid->is_dead)
 	{
-		clock_gettime(CLOCK_MONOTONIC, &now);
-  		elapsed_ms = (now.tv_sec - tid->start.tv_sec) * 1000
-             + (now.tv_nsec - tid->start.tv_nsec) / 1000000;
-		printf("%ld %d %s\n", elapsed_ms, tid->thread_id, msg);
+		printf("%d %d %s\n", measure_time(&tid->program_start), tid->thread_id, msg);
 	}
+	else
+		printf("%d %d has burnt out\n", measure_time(&tid->program_start), tid->thread_id);
 	pthread_mutex_unlock(tid->logging);
+}
+
+int measure_time(struct timespec *time)
+{
+	struct timespec now;
+	clock_gettime(CLOCK_MONOTONIC, &now);
+	return (now.tv_sec - time->tv_sec) * 1000
+             + (now.tv_nsec - time->tv_nsec) / 1000000; 
 }

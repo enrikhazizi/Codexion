@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 17:54:48 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/28 18:49:01 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/07/29 18:04:55 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,8 +84,14 @@ void delete_value(t_heap *queue, t_node value)
 
 void display(t_heap *queue)
 {
-    for (int i = 0; i < queue->size; i++)
+    int i;
+     
+    i = 0;
+    while (i < queue->size)
+    {
         printf("(id:%d, t:%d) ", queue->heap[i].thread_id, queue->heap[i].time_left);
+        i++;
+    }
     printf("\n");
 }
 

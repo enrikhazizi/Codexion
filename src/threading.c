@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:51:14 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/28 18:42:02 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/07/29 21:31:08 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,9 +47,13 @@ int	create_threads(t_arg *args, t_table *table,
 	int		rc;
 
 	t = 0;
+	
 	while (t < args->n_coders)
 	{
+		pthread_mutex_init(&data[t].active_lock, NULL);
+		clock_gettime(CLOCK_MONOTONIC, &data[t].start);
 		data[t].is_dead = 0;
+		data[t].is_finished = 0;
 		data[t].thread_id = t;
 		data[t].arg = args;
 		data[t].logging = &table->log_lock;
@@ -71,15 +75,16 @@ int	create_threads(t_arg *args, t_table *table,
 	return (0);
 }
 
-int	join_threads(pthread_t *coders, int n_coders)
+int	join_threads(t_table *table, int n_coders)
 {
 	int	i;
 
 	i = 0;
 	while (i < n_coders)
 	{
-		pthread_join(coders[i], NULL);
+		pthread_join(table->coders[i], NULL);
 		i++;
 	}
+	pthread_join(table->monitorig, NULL);
 	return (0);
 }

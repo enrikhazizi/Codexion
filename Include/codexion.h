@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 00:00:12 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/28 18:40:27 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/07/29 21:19:38 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,30 +70,46 @@ typedef struct s_table
 typedef struct s_thread
 {
 	int				is_dead;
+	int				is_finished;
 	int				thread_id;
+	char			*state;
 	int				completed_compiles;
 	struct timespec	start;
+	struct timespec program_start;
 	t_arg			*arg;
 	pthread_mutex_t	*logging;
 	pthread_mutex_t	*dongle_left;
 	pthread_mutex_t	*dongle_right;
+	pthread_mutex_t active_lock;
 }	t_thread;
 
+
 void print_log(t_thread *tid, char *msg);
+int measure_time(struct timespec *time);
 // Priority queue
 void	swap(t_node *a, t_node *b);
 void	init_heap(t_heap *queue, int size);
+void	insert(t_heap *queue, t_node value);
+void	delete_value(t_heap *queue, t_node value);
+void	heapify(t_heap *queue, int i);
+void	display(t_heap *queue);
+t_node	pop(t_heap *queue);
+
 // Parser function
 t_arg			arguments(char **arg_str);
 int				parse_args(int ac, char **av);
+
 // Initiator function
 pthread_t		*init_coders(t_arg arg);
 pthread_mutex_t	*init_mutex(t_arg arg);
+
 // Main function
 int				create_threads(t_arg *args, t_table *table,
 					t_thread *data);
-int				join_threads(pthread_t *coders, int n_coders);
+int				join_threads(t_table *table, int n_coders);
+
 // Process functions
 void			*main_function(void *data);
 void			*check_threads(void *data);
+
 #endif
