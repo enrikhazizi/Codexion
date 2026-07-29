@@ -6,3 +6,5 @@ codexion
 .vscode/
 *.swp
 .DS_Store
+./a.exe
+./a.out

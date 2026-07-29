@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:51:04 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/28 17:44:36 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/07/26 23:51:04 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ t_arg	arguments(char **arg_str)
 	args.debug = atoi(arg_str[4]) * 1000;
 	args.refactor = atoi(arg_str[5]) * 1000;
 	args.compiles_required = atoi(arg_str[6]);
-	args.dongle_cooldown = atoi(arg_str[7]) * 1000;
+	args.dongle_cooldown = atoi(arg_str[7]) / 1000;
 	args.scheduler = arg_str[8];
 	return (args);
 }
@@ -57,7 +57,7 @@ int	parse_args(int ac, char **av)
 	i = 1;
 	while (i < 8)
 	{
-		if (is_pos_num(av[i]))
+		if (!is_pos_num(av[i]))
 			return (1);
 		i++;
 	}

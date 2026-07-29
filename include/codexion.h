@@ -29,8 +29,15 @@ typedef struct s_time
 	struct timespec	start;
 	struct timespec	end;
 }	t_time;
-// Structure to store argument values
 
+// prioity queue nodes
+typedef struct s_node
+{
+	int thread_id;
+	int time_left;
+} t_node;
+
+// Priority queue 
 typedef struct s_heap
 {
 	int	heap[MAX];
@@ -68,7 +75,6 @@ typedef struct s_thread
 }	t_thread;
 
 // Priority queue
-t_heap	*init_heap();
 
 // Parser function
 t_arg			arguments(char **arg_str);

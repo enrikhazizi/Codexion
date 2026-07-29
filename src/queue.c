@@ -22,6 +22,30 @@ void swap(int *a, int *b)
     *b = temp;
 }
 
+void heapify(t_heap *queue, int i)
+{
+    int smallest;
+    int left;
+    int right;
+    int *heap;
+
+    heap = queue->heap;
+    smallest = i;
+    left = 2 * i + 1;
+    right = 2 * i + 2;
+
+    if(left < queue->size && heap[left] > heap[smallest])
+        smallest = left;
+    if(right < queue->size && heap[right] > heap[smallest])
+        smallest = right;
+    
+    if(smallest != i)
+    {
+        swap(&heap[i], &heap[smallest]);
+        heapify(queue, smallest);
+    }
+}
+
 void insert(t_heap *queue, int value)
 {
     int *heap;
@@ -39,11 +63,49 @@ void insert(t_heap *queue, int value)
     }
 }
 
+void delete_value(t_heap *queue, int value)
+{
+    int *heap;
+    int index;
+    int i;
+
+    heap = queue->heap;
+    index = -1;
+    i = 0;
+
+    while(i < queue->size)
+    {
+        if (heap[i] == value)
+        {
+            index = i;
+            break;
+        }
+    }
+    if (index == -1)
+        return ;
+    
+    heap[index] = heap[queue->size - 1];
+    queue->size--;
+    heapify(queue, index);
+    return ;
+}
+
+
+
 void display(t_heap *queue)
 {
     for (int i = 0; i < queue->size; i++)
         printf("%d ", queue->heap[i]);
     printf("\n");
+}
+
+int pop(t_heap *queue)
+{
+    int smallest;
+
+    smallest = queue->heap[0];
+    delete_value(queue, smallest);
+    return smallest;
 }
 
 int main()
@@ -62,5 +124,6 @@ int main()
         printf("Inserted %d into the min-heap: ", values[i]);
         display(&queue);
     }
-
+    printf("\nRoot: %d\n", pop(&queue));
+    display(&queue);
 }
