@@ -32,6 +32,7 @@ int main(int ac, char *av[])
 	table.coders = init_coders(args);
 	table.dongles = init_mutex(args);
 	pthread_mutex_init(&table.log_lock, NULL);
+	
 	// Allocate thread data
 	data = malloc(sizeof(t_thread) * args.n_coders);
 	if (!data)

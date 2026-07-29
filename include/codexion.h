@@ -62,11 +62,14 @@ typedef struct s_table
 	pthread_t		*coders;
 	pthread_mutex_t	*dongles;
 	pthread_mutex_t log_lock;
+	pthread_t		monitorig;
 	
 }	t_table;
+
 // Structure for per-thread data
 typedef struct s_thread
 {
+	int				is_dead;
 	int				thread_id;
 	int				completed_compiles;
 	struct timespec	start;
@@ -76,9 +79,10 @@ typedef struct s_thread
 	pthread_mutex_t	*dongle_right;
 }	t_thread;
 
+void print_log(t_thread *tid, char *msg);
 // Priority queue
 void	swap(t_node *a, t_node *b);
-void	init_heap(t_node *queue, int size);
+void	init_heap(t_heap *queue, int size);
 // Parser function
 t_arg			arguments(char **arg_str);
 int				parse_args(int ac, char **av);
@@ -91,4 +95,5 @@ int				create_threads(t_arg *args, t_table *table,
 int				join_threads(pthread_t *coders, int n_coders);
 // Process functions
 void			*main_function(void *data);
+void			*check_threads(void *data);
 #endif

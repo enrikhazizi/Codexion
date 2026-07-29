@@ -49,6 +49,7 @@ int	create_threads(t_arg *args, t_table *table,
 	t = 0;
 	while (t < args->n_coders)
 	{
+		data[t].is_dead = 0;
 		data[t].thread_id = t;
 		data[t].arg = args;
 		data[t].logging = &table->log_lock;
@@ -61,8 +62,12 @@ int	create_threads(t_arg *args, t_table *table,
 		rc = pthread_create(&table->coders[t], NULL, main_function, &data[t]);
 		if (rc)
 			return (1);
+		
 		t++;
 	}
+	rc = pthread_create(&table->monitorig, NULL, check_threads, data);
+	if (rc)
+		return (1);
 	return (0);
 }
 
