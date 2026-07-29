@@ -51,7 +51,7 @@ int	create_threads(t_arg *args, t_table *table,
 	{
 		data[t].thread_id = t;
 		data[t].arg = args;
-		pthread_mutex_init(&data[t].logging, NULL);
+		data[t].logging = &table->log_lock;
 		data[t].completed_compiles = 0;
 		if (t == 0)
 			data[t].dongle_left = &table->dongles[args->n_dongles - 1];

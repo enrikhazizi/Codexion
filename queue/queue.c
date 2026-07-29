@@ -13,30 +13,21 @@
 #include "codexion.h"
 
 
-void swap(int *a, int *b)
-{
-    int temp;
-
-    temp = *a;
-    *a = *b;
-    *b = temp;
-}
-
 void heapify(t_heap *queue, int i)
 {
     int smallest;
     int left;
     int right;
-    int *heap;
+    t_node *heap;
 
     heap = queue->heap;
     smallest = i;
     left = 2 * i + 1;
     right = 2 * i + 2;
 
-    if(left < queue->size && heap[left] > heap[smallest])
+    if(left < queue->size && heap[left].time_left < heap[smallest].time_left)
         smallest = left;
-    if(right < queue->size && heap[right] > heap[smallest])
+    if(right < queue->size && heap[right].time_left < heap[smallest].time_left)
         smallest = right;
     
     if(smallest != i)
@@ -46,9 +37,9 @@ void heapify(t_heap *queue, int i)
     }
 }
 
-void insert(t_heap *queue, int value)
+void insert(t_heap *queue, t_node value)
 {
-    int *heap;
+    t_node *heap;
     int index;
     
     heap = queue->heap;
@@ -56,16 +47,16 @@ void insert(t_heap *queue, int value)
     heap[queue->size] = value;
     queue->size++;
     
-    while(index > 0 && heap[(index - 1) / 2] > heap[index])
+    while(index > 0 && heap[(index - 1) / 2].time_left > heap[index].time_left)
     {
         swap(&heap[index], &heap[(index - 1) / 2]);
         index = (index - 1) / 2;
     }
 }
 
-void delete_value(t_heap *queue, int value)
+void delete_value(t_heap *queue, t_node value)
 {
-    int *heap;
+    t_node *heap;
     int index;
     int i;
 
@@ -75,11 +66,12 @@ void delete_value(t_heap *queue, int value)
 
     while(i < queue->size)
     {
-        if (heap[i] == value)
+        if (heap[i].thread_id == value.thread_id)
         {
             index = i;
             break;
         }
+        i++;
     }
     if (index == -1)
         return ;
@@ -90,40 +82,19 @@ void delete_value(t_heap *queue, int value)
     return ;
 }
 
-
-
 void display(t_heap *queue)
 {
     for (int i = 0; i < queue->size; i++)
-        printf("%d ", queue->heap[i]);
+        printf("(id:%d, t:%d) ", queue->heap[i].thread_id, queue->heap[i].time_left);
     printf("\n");
 }
 
-int pop(t_heap *queue)
+t_node pop(t_heap *queue)
 {
-    int smallest;
+    t_node smallest;
 
     smallest = queue->heap[0];
     delete_value(queue, smallest);
     return smallest;
 }
 
-int main()
-{
-    t_heap queue;
-
-    
-    int values[] = {10, 3, 2, 4, 5, 1};
-    int n = sizeof(values) / sizeof(values[0]);
-
-
-    queue.size = 0;
-    for (int i = 0; i < n; i++)
-    {
-        insert(&queue, values[i]);
-        printf("Inserted %d into the min-heap: ", values[i]);
-        display(&queue);
-    }
-    printf("\nRoot: %d\n", pop(&queue));
-    display(&queue);
-}

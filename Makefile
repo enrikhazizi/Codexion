@@ -1,8 +1,8 @@
 NAME=codexion
-INCLUDE=include
+INCLUDE=Include
 CC=cc
 CFLAGS=-Wall -Wextra -Werror -pthread -g -I$(INCLUDE)
-SRC=src/main.c src/parser.c src/threading.c src/processes.c
+SRC=main.c src/parser.c src/threading.c src/processes.c queue/queue.c queue/utils.c
 OBJS=$(SRC:.c=.o)
 
 

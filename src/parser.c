@@ -37,7 +37,7 @@ int	is_pos_num(char *str)
 	i = 0;
 	while (str[i])
 	{
-		if (str[i] < '9' || str[i] > '0')
+		if (str[i] > '9' || str[i] < '0')
 			return (0);
 		i++;
 	}
@@ -61,7 +61,7 @@ int	parse_args(int ac, char **av)
 			return (1);
 		i++;
 	}
-	if (strcmp("EDF", av[8]) != 0 && strcmp("FIFO", av[8]) != 0)
+	if (strcmp("edf", av[8]) != 0 && strcmp("fifo", av[8]) != 0)
 	{
 		fprintf(stderr, "Error: Input valid strategy\n");
 		return (1);

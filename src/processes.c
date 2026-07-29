@@ -27,8 +27,9 @@ void	compile(t_thread *tid)
 	// Logging
 	pthread_mutex_lock(&tid->logging);
 	printf("%ld %d is compiling\n", elapsed_ms, tid->thread_id);
-	
 	pthread_mutex_unlock(&tid->logging);
+	
+	usleep(tid->arg->dongle_cooldown);
 	pthread_mutex_unlock(tid->dongle_left);
 	pthread_mutex_unlock(tid->dongle_right);
 	return ;
@@ -80,14 +81,6 @@ void	*main_function(void *data)
 		tid->completed_compiles++;
 		debugging(tid);
 		refactoring(tid);
-		if (elapsed_time >= tid->arg->burnout)
-		{
-			pthread_mutex_lock(&tid->logging);
-			fprintf(stderr, "%fl %d has burnt out\n",
-				elapsed_time, tid->thread_id);
-			pthread_mutex_unlock(&tid->logging);
-			pthread_exit(NULL);
-		}
 	}
 	pthread_mutex_lock(&tid->logging);
 	printf("Thread %d done, Compilation done %d\n",

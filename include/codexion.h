@@ -15,7 +15,7 @@
 
 # define _XOPEN_SOURCE 600
 # define _POSIX_C_SOURCE 199309L
-# define MAX 100
+# define MAX 50
 # include <stdio.h>
 # include <string.h>
 # include <stdlib.h>
@@ -40,8 +40,8 @@ typedef struct s_node
 // Priority queue 
 typedef struct s_heap
 {
-	int	heap[MAX];
-	int	size; 
+	t_node	*heap;
+	int		size; 
 } t_heap;
 
 typedef struct s_arg
@@ -61,6 +61,8 @@ typedef struct s_table
 {
 	pthread_t		*coders;
 	pthread_mutex_t	*dongles;
+	pthread_mutex_t log_lock;
+	
 }	t_table;
 // Structure for per-thread data
 typedef struct s_thread
@@ -69,13 +71,14 @@ typedef struct s_thread
 	int				completed_compiles;
 	struct timespec	start;
 	t_arg			*arg;
-	pthread_mutex_t	logging;
+	pthread_mutex_t	*logging;
 	pthread_mutex_t	*dongle_left;
 	pthread_mutex_t	*dongle_right;
 }	t_thread;
 
 // Priority queue
-
+void	swap(t_node *a, t_node *b);
+void	init_heap(t_node *queue, int size);
 // Parser function
 t_arg			arguments(char **arg_str);
 int				parse_args(int ac, char **av);
