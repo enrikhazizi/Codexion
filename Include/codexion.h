@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 00:00:12 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/29 21:19:38 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/07/30 21:53:01 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,12 @@ typedef struct s_node
 	int time_left;
 } t_node;
 
+typedef struct s_dongle
+{
+	pthread_mutex_t dongle;
+	t_time timer;
+} t_dongle;
+
 // Priority queue 
 typedef struct s_heap
 {
@@ -60,7 +66,7 @@ typedef struct s_arg
 typedef struct s_table
 {
 	pthread_t		*coders;
-	pthread_mutex_t	*dongles;
+	t_dongle		*dongles;
 	pthread_mutex_t log_lock;
 	pthread_t		monitorig;
 	
@@ -77,15 +83,18 @@ typedef struct s_thread
 	struct timespec program_start;
 	t_arg			*arg;
 	pthread_mutex_t	*logging;
-	pthread_mutex_t	*dongle_left;
-	pthread_mutex_t	*dongle_right;
+	t_dongle		*dongle_left;
+	t_dongle		*dongle_right;
 	pthread_mutex_t active_lock;
+
 }	t_thread;
 
 
 void print_log(t_thread *tid, char *msg);
 int measure_time(struct timespec *time);
 void destroy_mutex(t_thread *data, t_table *table);
+void start_cooldown(t_thread *coder);
+
 // Priority queue
 void	swap(t_node *a, t_node *b);
 void	init_heap(t_heap *queue, int size);
@@ -101,7 +110,7 @@ int				parse_args(int ac, char **av);
 
 // Initiator function
 pthread_t		*init_coders(t_arg arg);
-pthread_mutex_t	*init_mutex(t_arg arg);
+t_dongle		*init_mutex(t_arg arg);
 
 // Main function
 int				create_threads(t_arg *args, t_table *table,

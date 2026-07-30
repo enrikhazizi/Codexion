@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:31 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/29 21:45:17 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/07/30 21:57:26 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,16 +18,16 @@ void	compile(t_thread *tid)
 	// lock the cooldown
 	if (tid->thread_id == tid->arg->n_coders - 1)
 	{
-		pthread_mutex_lock(tid->dongle_right);
+		pthread_mutex_lock(&tid->dongle_right->dongle);
 		print_log(tid, "has taken a dongle");
-		pthread_mutex_lock(tid->dongle_left);
+		pthread_mutex_lock(&tid->dongle_left->dongle);
 		print_log(tid, "has taken a dongle");
 	}
 	else
 	{
-		pthread_mutex_lock(tid->dongle_left);
+		pthread_mutex_lock(&tid->dongle_left->dongle);
 		print_log(tid, "has taken a dongle");
-		pthread_mutex_lock(tid->dongle_right);
+		pthread_mutex_lock(&tid->dongle_right->dongle);
 		print_log(tid, "has taken a dongle");
 	}
 
@@ -41,14 +41,13 @@ void	compile(t_thread *tid)
 	print_log(tid, "is compiling");
 	usleep(tid->arg->compile);
 	
-	pthread_mutex_unlock(tid->dongle_left);
-	pthread_mutex_unlock(tid->dongle_right);
+	pthread_mutex_unlock(&tid->dongle_left->dongle);
+	pthread_mutex_unlock(&tid->dongle_right->dongle);
 	return ;
 }
 
 void	debugging(t_thread *tid)
 {
-	
 	print_log(tid, "is debugging");
 	usleep(tid->arg->debug);
 	return ;
@@ -56,7 +55,6 @@ void	debugging(t_thread *tid)
 
 void	refactoring(t_thread *tid)
 {
-	
 	print_log(tid, "is refactoring");
 	usleep(tid->arg->refactor);
 	return ;
@@ -71,11 +69,14 @@ void	*main_function(void *data)
 	while (!tid->is_finished)
 	{
 		compile(tid);
+		start_cooldown(tid);
+		
 		pthread_mutex_lock(&tid->active_lock);
 		tid->completed_compiles++;
 		pthread_mutex_unlock(&tid->active_lock);
 		debugging(tid);
 		refactoring(tid);
+		printf("Time: %d\n\n", measure_time(&tid->dongle_left->timer.start));
 	}
 
 	print_log(tid, "finished working");

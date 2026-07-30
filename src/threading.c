@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:51:14 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/29 21:31:08 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/07/30 21:50:42 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,18 +23,18 @@ pthread_t	*init_coders(t_arg arg)
 }
 
 
-pthread_mutex_t	*init_mutex(t_arg arg)
+t_dongle	*init_mutex(t_arg arg)
 {
-	pthread_mutex_t	*dongles;
-	int				i;
+	t_dongle	*dongles;
+	int			i;
 
-	dongles = malloc(sizeof(pthread_mutex_t) * arg.n_dongles);
+	dongles = malloc(sizeof(t_dongle) * arg.n_dongles);
 	if (!dongles)
 		return (NULL);
 	i = 0;
 	while (i < arg.n_dongles)
 	{
-		pthread_mutex_init(&dongles[i], NULL);
+		pthread_mutex_init(&dongles[i].dongle, NULL);
 		i++;
 	}
 	return (dongles);
