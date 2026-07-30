@@ -72,7 +72,6 @@ typedef struct s_thread
 	int				is_dead;
 	int				is_finished;
 	int				thread_id;
-	char			*state;
 	int				completed_compiles;
 	struct timespec	start;
 	struct timespec program_start;
@@ -86,6 +85,7 @@ typedef struct s_thread
 
 void print_log(t_thread *tid, char *msg);
 int measure_time(struct timespec *time);
+void destroy_mutex(t_thread *data, t_table *table);
 // Priority queue
 void	swap(t_node *a, t_node *b);
 void	init_heap(t_heap *queue, int size);

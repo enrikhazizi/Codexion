@@ -18,12 +18,12 @@ t_arg	arguments(char **arg_str)
 
 	args.n_coders = atoi(arg_str[1]);
 	args.n_dongles = args.n_coders;
-	args.burnout = atoi(arg_str[2]) * 1000;
+	args.burnout = atoi(arg_str[2]);
 	args.compile = atoi(arg_str[3]) * 1000;
 	args.debug = atoi(arg_str[4]) * 1000;
 	args.refactor = atoi(arg_str[5]) * 1000;
 	args.compiles_required = atoi(arg_str[6]);
-	args.dongle_cooldown = atoi(arg_str[7]) / 1000;
+	args.dongle_cooldown = atoi(arg_str[7]) * 1000;
 	args.scheduler = arg_str[8];
 	return (args);
 }

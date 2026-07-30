@@ -16,32 +16,31 @@ void	compile(t_thread *tid)
 {
 
 	// lock the cooldown
-	tid->state = "compile";
-    if (tid->thread_id == tid->arg->n_coders - 1)
-    {
-        pthread_mutex_lock(tid->dongle_right);
-        print_log(tid, "has taken a dongle");
-        pthread_mutex_lock(tid->dongle_left);
-        print_log(tid, "has taken a dongle");
-    }
-    else
-    {
-        pthread_mutex_lock(tid->dongle_left);
-        print_log(tid, "has taken a dongle");
-        pthread_mutex_lock(tid->dongle_right);
-        print_log(tid, "has taken a dongle");
-    }
+	if (tid->thread_id == tid->arg->n_coders - 1)
+	{
+		pthread_mutex_lock(tid->dongle_right);
+		print_log(tid, "has taken a dongle");
+		pthread_mutex_lock(tid->dongle_left);
+		print_log(tid, "has taken a dongle");
+	}
+	else
+	{
+		pthread_mutex_lock(tid->dongle_left);
+		print_log(tid, "has taken a dongle");
+		pthread_mutex_lock(tid->dongle_right);
+		print_log(tid, "has taken a dongle");
+	}
 
 	pthread_mutex_lock(&tid->active_lock);
-    clock_gettime(CLOCK_MONOTONIC, &tid->start);
-    pthread_mutex_unlock(&tid->active_lock);
-	usleep(tid->arg->compile);
+	clock_gettime(CLOCK_MONOTONIC, &tid->start);
+	pthread_mutex_unlock(&tid->active_lock);
+	
 
 	// Logging
-	print_log(tid, "is compiling");
-
 	
-	usleep(tid->arg->dongle_cooldown);
+	print_log(tid, "is compiling");
+	usleep(tid->arg->compile);
+	
 	pthread_mutex_unlock(tid->dongle_left);
 	pthread_mutex_unlock(tid->dongle_right);
 	return ;
@@ -49,17 +48,17 @@ void	compile(t_thread *tid)
 
 void	debugging(t_thread *tid)
 {
-	tid->state = "debuging";
-	usleep(tid->arg->debug);
+	
 	print_log(tid, "is debugging");
+	usleep(tid->arg->debug);
 	return ;
 }
 
 void	refactoring(t_thread *tid)
 {
-	tid->state = "refactoring";
-	usleep(tid->arg->refactor);
+	
 	print_log(tid, "is refactoring");
+	usleep(tid->arg->refactor);
 	return ;
 }
 
@@ -72,14 +71,14 @@ void	*main_function(void *data)
 	while (!tid->is_finished)
 	{
 		compile(tid);
+		pthread_mutex_lock(&tid->active_lock);
 		tid->completed_compiles++;
+		pthread_mutex_unlock(&tid->active_lock);
 		debugging(tid);
 		refactoring(tid);
 	}
-	pthread_mutex_lock(tid->logging);
-	printf("Thread %d done, Compilation done %d\n",
-		tid->thread_id, tid->completed_compiles);
-	pthread_mutex_unlock(tid->logging);
+
+	print_log(tid, "finished working");
 	pthread_exit(NULL);
 }
 
@@ -93,35 +92,34 @@ void	*check_threads(void *data)
 	tid = (t_thread *)data;
 	while (1)
 	{
-	    i = 0;
-	    all_done = 1;
-	    while (i < tid[0].arg->n_coders)
-	    {
-	        if (tid[i].completed_compiles < tid[0].arg->compiles_required)
-	            all_done = 0;
+		i = 0;
+		all_done = 1;
+		while (i < tid[0].arg->n_coders)
+		{
+			if (tid[i].completed_compiles < tid[0].arg->compiles_required)
+				all_done = 0;
 			pthread_mutex_lock(&tid[i].active_lock);
 			elapsed = measure_time(&tid[i].start);
 			pthread_mutex_unlock(&tid[i].active_lock);			
-	        if (elapsed >= tid[i].arg->burnout)
-	        {
-	            tid[i].is_dead = 1;
-	            i = -1;
-	            break ;
-	        }
-	        i++;
-	    }
-	    if (i == -1)
-	        break ;
-	    if (all_done)
-	        break ;
+			if (elapsed >= tid[i].arg->burnout)
+			{
+				pthread_mutex_lock(tid[i].logging);
+				tid[i].is_dead = 1;
+				printf("%d %d burned out\n", measure_time(&tid[i].program_start), tid[i].thread_id);
+				pthread_mutex_unlock(tid[i].logging);
+				i = -1;
+				break ;
+			}
+			i++;
+		}
+		usleep(5000);
+		if (i == -1)
+			break ;
+		if (all_done)
+			break ;
 	}
 	i = 0;
 	while (i < tid[0].arg->n_coders)
-	{
-		pthread_mutex_lock(&tid[i].active_lock);
-    	tid[i].is_finished = 1;
-		pthread_mutex_unlock(&tid[i].active_lock);
-		i++;
-	}
+		tid[i++].is_finished = 1;
 	pthread_exit(NULL);
 }

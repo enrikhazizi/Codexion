@@ -43,22 +43,17 @@ int main(int ac, char *av[])
 	clock_gettime(CLOCK_MONOTONIC, &program_start);
 	i = 0;
 	while (i < args.n_coders)
-	{
-		data[i].program_start = program_start;
-		i++;
-	}
+		data[i++].program_start = program_start;
+
 	// Create and join threads
 	create_threads(&args, &table, data);
 	join_threads(&table, args.n_coders);
-	i = 0;
-	while (i < args.n_dongles)
-	{
-		pthread_mutex_destroy(&table.dongles[i]);
-		i++;
-	}
+
+	destroy_mutex(data, &table);
 	free(table.coders);
 	free(table.dongles);
 	free(data);
+	free(queue.heap);
 	pthread_exit(NULL);
 	return (1);
 }
