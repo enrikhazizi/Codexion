@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:51:14 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 00:27:08 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 18:36:23 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ t_dongle	*init_mutex(t_arg arg)
 	i = 0;
 	while (i < arg.n_dongles)
 	{
-		pthread_mutex_init(&dongles[i].dongle, NULL);
+		pthread_mutex_init(&dongles[i].lock, NULL);
 		i++;
 	}
 	return (dongles);
@@ -49,13 +49,13 @@ void allocated_values(int t, t_thread *data, t_arg *args, t_table *table)
 	data[t].arg = args;
 	data[t].logging = &table->log_lock;
 	data[t].completed_compiles = 0;
-	data[t].queue = table->heap;
 	if (t == 0)
 		data[t].dongle_left = &table->dongles[args->n_dongles - 1];
 	else
 		data[t].dongle_left = &table->dongles[t - 1];
 	data[t].dongle_right = &table->dongles[t];
 }
+
 int	create_threads(t_arg *args, t_table *table,
 	t_thread *data)
 {

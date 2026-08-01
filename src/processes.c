@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:31 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/30 21:57:26 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 19:28:40 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,25 +15,7 @@
 void	compile(t_thread *tid)
 {
 
-	// lock the cooldown
-	if (tid->thread_id == tid->arg->n_coders - 1)
-	{
-		request_edf(tid, tid->queue);
-		pthread_mutex_lock(&tid->dongle_right->dongle);
-		print_log(tid, "has taken a dongle");
-		request_edf(tid, tid->queue);
-		pthread_mutex_lock(&tid->dongle_left->dongle);
-		print_log(tid, "has taken a dongle");
-	}
-	else
-	{
-		request_edf(tid, tid->queue);
-		pthread_mutex_lock(&tid->dongle_left->dongle);
-		print_log(tid, "has taken a dongle");
-		request_edf(tid, tid->queue);
-		pthread_mutex_lock(&tid->dongle_right->dongle);
-		print_log(tid, "has taken a dongle");
-	}
+	
 	
 
 	pthread_mutex_lock(tid->active_lock);
@@ -45,8 +27,8 @@ void	compile(t_thread *tid)
 	print_log(tid, "is compiling");
 	usleep(tid->arg->compile);
 	
-	pthread_mutex_unlock(&tid->dongle_left->dongle);
-	pthread_mutex_unlock(&tid->dongle_right->dongle);
+	pthread_mutex_unlock(&tid->dongle_left->lock);
+	pthread_mutex_unlock(&tid->dongle_right->lock);
 	return ;
 }
 
@@ -74,10 +56,11 @@ void	*main_function(void *data)
 	{
 		compile(tid);
 		start_cooldown(tid);
-		display(tid->queue);
+		
 		pthread_mutex_lock(tid->active_lock);
 		tid->completed_compiles++;
 		pthread_mutex_unlock(tid->active_lock);
+		
 		debugging(tid);
 		refactoring(tid);
 		
@@ -117,7 +100,6 @@ void	*check_threads(void *data)
 			}
 			i++;
 		}
-		usleep(5000);
 		if (i == -1)
 			break ;
 		if (all_done)

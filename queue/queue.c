@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 17:54:48 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/31 23:32:27 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 18:33:05 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,4 +103,3 @@ t_node pop(t_heap *queue)
     delete_value(queue, smallest);
     return smallest;
 }
-

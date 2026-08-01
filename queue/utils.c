@@ -51,16 +51,16 @@ void destroy_mutex(t_thread *data, t_table *table)
 	i = 0;
 	while (i < data->arg->n_dongles)
 	{
-		pthread_mutex_destroy(&table->dongles[i].dongle);
+		pthread_mutex_destroy(&table->dongles[i].lock);
 		i++;
 	}
-	pthread_mutex_destroy(data[i].active_lock);
+	pthread_mutex_destroy(data->active_lock);
 	pthread_mutex_destroy(&table->log_lock);
 	
 }
 
 void start_cooldown(t_thread *coder)
 {
-	clock_gettime(CLOCK_MONOTONIC, &coder->dongle_left->timer.start);
-	clock_gettime(CLOCK_MONOTONIC, &coder->dongle_right->timer.start);
+	coder->dongle_left->on_cooldown = true;
+	coder->dongle_right->on_cooldown = true;
 }

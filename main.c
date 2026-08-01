@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:54 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 00:32:18 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 18:29:20 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,6 @@ int main(int ac, char *av[])
 	t_arg			args;
 	t_thread		*data;
 	t_table			table;
-	struct timespec	program_start;
-	t_heap			queue;
 	int				i;
 
 	// Parse arguments into correct format    
@@ -29,10 +27,8 @@ int main(int ac, char *av[])
 		return (-1);
 	
 		// Init mutex and threads
-	init_heap(&queue, 100);
 	table.coders = init_coders(args);
 	table.dongles = init_mutex(args);
-	table.heap = &queue;
 	pthread_mutex_init(&table.log_lock, NULL);
 	pthread_mutex_init(&table.active_lock, NULL);
 	// Allocate thread data
@@ -41,10 +37,10 @@ int main(int ac, char *av[])
 		return (0);
 	
 	// Start program timer
-	clock_gettime(CLOCK_MONOTONIC, &program_start);
+	clock_gettime(CLOCK_MONOTONIC, &table.program_start);
 	i = 0;
 	while (i < args.n_coders)
-		data[i++].program_start = program_start;
+		data[i++].program_start = table.program_start;
 
 	// Create and join threads
 	create_threads(&args, &table, data);
@@ -54,7 +50,6 @@ int main(int ac, char *av[])
 	free(table.coders);
 	free(table.dongles);
 	free(data);
-	free(queue.heap);
 	pthread_exit(NULL);
 	return (1);
 }

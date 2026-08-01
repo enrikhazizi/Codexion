@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 00:00:12 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 00:27:34 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 18:34:11 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # define _XOPEN_SOURCE 600
 # define _POSIX_C_SOURCE 199309L
 # define MAX 50
+# include <stdbool.h>
 # include <stdio.h>
 # include <string.h>
 # include <stdlib.h>
@@ -39,8 +40,11 @@ typedef struct s_node
 
 typedef struct s_dongle
 {
-	pthread_mutex_t dongle;
-	t_time timer;
+	pthread_mutex_t lock;
+	t_heap 			thread_queue[2];
+	int 			timer;
+	int				thread_id;
+	bool			on_cooldown;
 } t_dongle;
 
 // Priority queue 
@@ -67,7 +71,7 @@ typedef struct s_table
 {
 	pthread_t		*coders;
 	t_dongle		*dongles;
-	t_heap			*heap;
+	struct timespec program_start;
 	pthread_mutex_t active_lock;
 	pthread_mutex_t log_lock;
 	pthread_t		monitorig;
@@ -88,7 +92,6 @@ typedef struct s_thread
 	t_dongle		*dongle_left;
 	t_dongle		*dongle_right;
 	pthread_mutex_t *active_lock;
-	t_heap			*queue;
 
 }	t_thread;
 
