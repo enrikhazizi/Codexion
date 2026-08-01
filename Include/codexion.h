@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 00:00:12 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 21:47:51 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 21:55:20 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,23 +86,23 @@ typedef struct s_thread
 }	t_thread;
 
 
-void print_log(t_thread *tid, char *msg);
-int measure_time(struct timespec *time);
-void cleanup(t_thread *data, t_table *table);
-void start_cooldown(t_thread *coder);
+void			print_log(t_thread *tid, char *msg);
+int				measure_time(struct timespec *time);
+void			cleanup(t_thread *data, t_table *table);
+void			start_cooldown(t_thread *coder);
 
 // Priority queue
-void	swap(t_node *a, t_node *b);
-void	init_heap(t_heap *queue, int size);
-void	insert(t_heap *queue, t_node value);
-void	delete_value(t_heap *queue, t_node value);
-void	heapify(t_heap *queue, int i);
-void	display(t_heap *queue);
-t_node	pop(t_heap *queue);
+void			swap(t_node *a, t_node *b);
+void			init_heap(t_heap *queue, int size);
+void			insert(t_heap *queue, t_node value);
+void			delete_value(t_heap *queue, t_node value);
+void			heapify(t_heap *queue, int i);
+void			display(t_heap *queue);
+t_node			pop(t_heap *queue);
 
 //edf
-void request_dongle(t_thread *tid, t_dongle *d);
-void release_dongles(t_dongle *d, t_thread *tid);
+void 			request_edf(t_thread *tid, t_dongle *d);
+void 			release_dongles(t_dongle *d, t_thread *tid);
 // Parser function
 t_arg			arguments(char **arg_str);
 int				parse_args(int ac, char **av);

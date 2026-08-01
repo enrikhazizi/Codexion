@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 17:54:48 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 20:05:05 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 21:49:57 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,19 +80,6 @@ void delete_value(t_heap *queue, t_node value)
     queue->size--;
     heapify(queue, index);
     return ;
-}
-
-void display(t_heap *queue)
-{
-    int i;
-     
-    i = 0;
-    while (i < queue->size)
-    {
-        printf("(id:%d, t:%d) ", queue->heap[i].tid, queue->heap[i].tid);
-        i++;
-    }
-    printf("\n");
 }
 
 t_node pop(t_heap *queue)

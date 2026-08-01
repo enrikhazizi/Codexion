@@ -21,7 +21,6 @@ void	init_heap(t_heap *queue, int size)
 void print_log(t_thread *tid, char *msg)
 {	
 	int time;
-
 	
 	pthread_mutex_lock(&tid->table->log_lock);
 	time = measure_time(&tid->table->program_start);
@@ -31,7 +30,6 @@ void print_log(t_thread *tid, char *msg)
 		return ;
 	}
 	printf("%d %d %s\n", time , tid->thread_id, msg);
-
 	pthread_mutex_unlock(&tid->table->log_lock);
 }
 
@@ -59,11 +57,4 @@ void cleanup(t_thread *data, t_table *table)
 	pthread_mutex_destroy(&table->active_lock);
 	pthread_mutex_destroy(&table->log_lock);
 	free(table->coders);
-
-}
-
-void start_cooldown(t_thread *coder)
-{
-	coder->dongle_left->available_at = 1;
-	coder->dongle_right->available_at = 1;
 }
