@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 00:00:12 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 20:09:37 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 21:05:09 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,7 @@ void	display(t_heap *queue);
 t_node	pop(t_heap *queue);
 
 //edf
-void request_edf(t_thread *thread);
+void request_dongle(t_thread *tid, t_dongle *d);
 
 // Parser function
 t_arg			arguments(char **arg_str);
