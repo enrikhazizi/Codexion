@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:31 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 21:31:27 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 21:48:05 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,14 +33,9 @@ void	compile(t_thread *tid)
 	
 	print_log(tid, "is compiling");
 	usleep(tid->arg->compile);
-	pthread_mutex_lock(&tid->dongle_left->lock);
-	tid->dongle_left->thread_id = -1;
-	pthread_cond_broadcast(&tid->dongle_left->cond); 
-	pthread_mutex_unlock(&tid->dongle_left->lock);
-	pthread_mutex_lock(&tid->dongle_right->lock);
-	tid->dongle_right->thread_id = -1;
-	pthread_cond_broadcast(&tid->dongle_right->cond);
-	pthread_mutex_unlock(&tid->dongle_right->lock);
+	
+	release_dongles(tid->dongle_left, tid);
+	release_dongles(tid->dongle_right, tid);
 	return ;
 }
 

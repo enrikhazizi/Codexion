@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 00:00:12 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 21:33:07 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 21:47:51 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ typedef struct s_dongle
 	pthread_cond_t  cond;
 	t_heap 			thread_queue;
 	int				thread_id;
-	int				available_at
+	int				available_at;
 } t_dongle;
 typedef struct s_arg
 {
@@ -102,7 +102,7 @@ t_node	pop(t_heap *queue);
 
 //edf
 void request_dongle(t_thread *tid, t_dongle *d);
-
+void release_dongles(t_dongle *d, t_thread *tid);
 // Parser function
 t_arg			arguments(char **arg_str);
 int				parse_args(int ac, char **av);

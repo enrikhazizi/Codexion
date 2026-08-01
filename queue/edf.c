@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/31 23:23:11 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 21:36:39 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 21:47:45 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ void request_dongle(t_thread *tid, t_dongle *d)
 	deadline = tid->compile_start + tid->arg->burnout;
 	
 	new_node = (t_node){tid->thread_id, deadline};
-	d->available_at = measure_time(&tid->table->program_start) + tid->arg->dongle_cooldown;
 	insert(&d->thread_queue, new_node);
 	while(!can_take(tid, d))
 		pthread_cond_wait(&d->cond, &d->lock);
@@ -38,7 +37,13 @@ void request_dongle(t_thread *tid, t_dongle *d)
 	print_log(tid,"has taken a dongle");
 }
 
-// void grant_dongle(t_thread *tid)
-// {
+void release_dongles(t_dongle *d, t_thread *tid)
+{
+	pthread_mutex_lock(&d->lock);
+	d->thread_id = -1;
 	
-// } 
+	pthread_cond_broadcast(&d->cond); 
+	d->available_at = measure_time(&tid->table->program_start) + tid->arg->dongle_cooldown;
+	pthread_mutex_unlock(&d->lock);
+	pthread_mutex_lock(&d->lock);
+}
