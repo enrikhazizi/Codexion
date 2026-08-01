@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 00:00:12 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 21:05:09 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 21:33:07 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ typedef struct s_dongle
 	pthread_cond_t  cond;
 	t_heap 			thread_queue;
 	int				thread_id;
-	bool			on_cooldown;
+	int				available_at
 } t_dongle;
 typedef struct s_arg
 {

@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:31 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 21:16:18 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 21:31:27 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,16 @@
 
 void	compile(t_thread *tid)
 {
-
-	request_dongle(tid, tid->dongle_left);
-	request_dongle(tid, tid->dongle_right);
+	if (tid->thread_id == tid->arg->n_coders - 1)
+	{
+		request_dongle(tid, tid->dongle_left);
+		request_dongle(tid, tid->dongle_right);
+	}
+	else
+	{
+		request_dongle(tid, tid->dongle_right);
+		request_dongle(tid, tid->dongle_left);
+	}
 
 	pthread_mutex_lock(&tid->table->active_lock);
 	tid->compile_start = measure_time(&tid->table->program_start);
@@ -31,7 +38,7 @@ void	compile(t_thread *tid)
 	pthread_cond_broadcast(&tid->dongle_left->cond); 
 	pthread_mutex_unlock(&tid->dongle_left->lock);
 	pthread_mutex_lock(&tid->dongle_right->lock);
-	tid->dongle_left->thread_id = -1;
+	tid->dongle_right->thread_id = -1;
 	pthread_cond_broadcast(&tid->dongle_right->cond);
 	pthread_mutex_unlock(&tid->dongle_right->lock);
 	return ;

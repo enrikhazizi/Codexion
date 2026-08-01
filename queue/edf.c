@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/31 23:23:11 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 21:16:34 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 21:36:39 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,14 @@ static bool can_take(t_thread *tid, t_dongle *d)
 void request_dongle(t_thread *tid, t_dongle *d)
 {
 	t_node new_node;
-	int burnout;
+	int deadline;
 	
 	
 	pthread_mutex_lock(&d->lock);
-	burnout = tid->compile_start + tid->arg->burnout;
-
-	new_node = (t_node){tid->thread_id, burnout};
+	deadline = tid->compile_start + tid->arg->burnout;
+	
+	new_node = (t_node){tid->thread_id, deadline};
+	d->available_at = measure_time(&tid->table->program_start) + tid->arg->dongle_cooldown;
 	insert(&d->thread_queue, new_node);
 	while(!can_take(tid, d))
 		pthread_cond_wait(&d->cond, &d->lock);

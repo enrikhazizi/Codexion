@@ -64,6 +64,6 @@ void cleanup(t_thread *data, t_table *table)
 
 void start_cooldown(t_thread *coder)
 {
-	coder->dongle_left->on_cooldown = true;
-	coder->dongle_right->on_cooldown = true;
+	coder->dongle_left->available_at = 1;
+	coder->dongle_right->available_at = 1;
 }
