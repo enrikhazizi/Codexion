@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 00:00:12 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 19:56:27 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 20:09:37 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ typedef struct s_dongle
 {
 	pthread_mutex_t lock;
 	pthread_cond_t  cond;
-	t_heap 			*thread_queue;
+	t_heap 			thread_queue;
 	int				thread_id;
 	bool			on_cooldown;
 } t_dongle;

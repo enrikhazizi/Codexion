@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/31 23:23:11 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 20:05:36 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 20:10:36 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@
 void request_edf(t_thread *tid)
 {
 	int		burnout;
-	t_heap	*heap_l;
-	t_heap	*heap_r;
+	t_heap	heap_l;
+	t_heap	heap_r;
 	t_node	new_node;
 	
 	pthread_mutex_lock(&tid->table->active_lock);
@@ -29,9 +29,9 @@ void request_edf(t_thread *tid)
 	burnout = tid->arg->burnout;
 	
 	new_node = (t_node){ tid->thread_id, tid->compile_start + burnout};
-	insert(heap_l, new_node);
+	insert(&heap_l, new_node);
 	new_node = (t_node){ tid->thread_id, tid->compile_start + burnout};
-	insert(heap_r, new_node);
+	insert(&heap_r, new_node);
 	
 	pthread_mutex_unlock(&tid->table->active_lock);
 }

@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:31 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 19:50:30 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 20:14:57 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,10 @@
 void	compile(t_thread *tid)
 {
 
-	
-	
+	request_edf(tid);
 
+	display(&tid->dongle_left->thread_queue);
+	display(&tid->dongle_right->thread_queue);
 	pthread_mutex_lock(&tid->table->active_lock);
 	tid->compile_start = measure_time(&tid->table->program_start);
 	pthread_mutex_unlock(&tid->table->active_lock);
@@ -27,8 +28,6 @@ void	compile(t_thread *tid)
 	print_log(tid, "is compiling");
 	usleep(tid->arg->compile);
 	
-	pthread_mutex_unlock(&tid->dongle_left->lock);
-	pthread_mutex_unlock(&tid->dongle_right->lock);
 	return ;
 }
 
