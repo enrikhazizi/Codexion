@@ -18,23 +18,27 @@ void	compile(t_thread *tid)
 	// lock the cooldown
 	if (tid->thread_id == tid->arg->n_coders - 1)
 	{
+		request_edf(tid, tid->queue);
 		pthread_mutex_lock(&tid->dongle_right->dongle);
 		print_log(tid, "has taken a dongle");
+		request_edf(tid, tid->queue);
 		pthread_mutex_lock(&tid->dongle_left->dongle);
 		print_log(tid, "has taken a dongle");
 	}
 	else
 	{
+		request_edf(tid, tid->queue);
 		pthread_mutex_lock(&tid->dongle_left->dongle);
 		print_log(tid, "has taken a dongle");
+		request_edf(tid, tid->queue);
 		pthread_mutex_lock(&tid->dongle_right->dongle);
 		print_log(tid, "has taken a dongle");
 	}
-
-	pthread_mutex_lock(&tid->active_lock);
-	clock_gettime(CLOCK_MONOTONIC, &tid->start);
-	pthread_mutex_unlock(&tid->active_lock);
 	
+
+	pthread_mutex_lock(tid->active_lock);
+	tid->compile_start = measure_time(&tid->program_start);
+	pthread_mutex_unlock(tid->active_lock);
 
 	// Logging
 	
@@ -70,13 +74,13 @@ void	*main_function(void *data)
 	{
 		compile(tid);
 		start_cooldown(tid);
-		
-		pthread_mutex_lock(&tid->active_lock);
+		display(tid->queue);
+		pthread_mutex_lock(tid->active_lock);
 		tid->completed_compiles++;
-		pthread_mutex_unlock(&tid->active_lock);
+		pthread_mutex_unlock(tid->active_lock);
 		debugging(tid);
 		refactoring(tid);
-		printf("Time: %d\n\n", measure_time(&tid->dongle_left->timer.start));
+		
 	}
 
 	print_log(tid, "finished working");
@@ -99,9 +103,9 @@ void	*check_threads(void *data)
 		{
 			if (tid[i].completed_compiles < tid[0].arg->compiles_required)
 				all_done = 0;
-			pthread_mutex_lock(&tid[i].active_lock);
-			elapsed = measure_time(&tid[i].start);
-			pthread_mutex_unlock(&tid[i].active_lock);			
+			pthread_mutex_lock(tid[i].active_lock);
+			elapsed = measure_time(&tid[i].program_start) - tid[i].compile_start;
+			pthread_mutex_unlock(tid[i].active_lock);			
 			if (elapsed >= tid[i].arg->burnout)
 			{
 				pthread_mutex_lock(tid[i].logging);

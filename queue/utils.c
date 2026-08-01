@@ -52,9 +52,9 @@ void destroy_mutex(t_thread *data, t_table *table)
 	while (i < data->arg->n_dongles)
 	{
 		pthread_mutex_destroy(&table->dongles[i].dongle);
-		pthread_mutex_destroy(&data[i].active_lock);
 		i++;
 	}
+	pthread_mutex_destroy(data[i].active_lock);
 	pthread_mutex_destroy(&table->log_lock);
 	
 }

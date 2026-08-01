@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:54 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/30 21:43:32 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 00:32:18 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,11 +29,12 @@ int main(int ac, char *av[])
 		return (-1);
 	
 		// Init mutex and threads
-	init_heap(&queue, args.n_coders);
+	init_heap(&queue, 100);
 	table.coders = init_coders(args);
 	table.dongles = init_mutex(args);
+	table.heap = &queue;
 	pthread_mutex_init(&table.log_lock, NULL);
-	
+	pthread_mutex_init(&table.active_lock, NULL);
 	// Allocate thread data
 	data = malloc(sizeof(t_thread) * args.n_coders);
 	if (!data)

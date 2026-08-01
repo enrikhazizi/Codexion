@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:51:14 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/30 21:50:42 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 00:27:08 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,23 @@ t_dongle	*init_mutex(t_arg arg)
 	}
 	return (dongles);
 }
-
+void allocated_values(int t, t_thread *data, t_arg *args, t_table *table)
+{
+	data[t].active_lock = &table->active_lock;
+	data[t].compile_start = 0;
+	data[t].is_dead = 0;
+	data[t].is_finished = 0;
+	data[t].thread_id = t;
+	data[t].arg = args;
+	data[t].logging = &table->log_lock;
+	data[t].completed_compiles = 0;
+	data[t].queue = table->heap;
+	if (t == 0)
+		data[t].dongle_left = &table->dongles[args->n_dongles - 1];
+	else
+		data[t].dongle_left = &table->dongles[t - 1];
+	data[t].dongle_right = &table->dongles[t];
+}
 int	create_threads(t_arg *args, t_table *table,
 	t_thread *data)
 {
@@ -50,19 +66,7 @@ int	create_threads(t_arg *args, t_table *table,
 	
 	while (t < args->n_coders)
 	{
-		pthread_mutex_init(&data[t].active_lock, NULL);
-		clock_gettime(CLOCK_MONOTONIC, &data[t].start);
-		data[t].is_dead = 0;
-		data[t].is_finished = 0;
-		data[t].thread_id = t;
-		data[t].arg = args;
-		data[t].logging = &table->log_lock;
-		data[t].completed_compiles = 0;
-		if (t == 0)
-			data[t].dongle_left = &table->dongles[args->n_dongles - 1];
-		else
-			data[t].dongle_left = &table->dongles[t - 1];
-		data[t].dongle_right = &table->dongles[t];
+		allocated_values(t, data, args, table);
 		rc = pthread_create(&table->coders[t], NULL, main_function, &data[t]);
 		if (rc)
 			return (1);
@@ -88,3 +92,4 @@ int	join_threads(t_table *table, int n_coders)
 	pthread_join(table->monitorig, NULL);
 	return (0);
 }
+

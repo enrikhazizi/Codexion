@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 00:00:12 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/07/30 21:53:01 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 00:27:34 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,8 @@ typedef struct s_table
 {
 	pthread_t		*coders;
 	t_dongle		*dongles;
+	t_heap			*heap;
+	pthread_mutex_t active_lock;
 	pthread_mutex_t log_lock;
 	pthread_t		monitorig;
 	
@@ -79,13 +81,14 @@ typedef struct s_thread
 	int				is_finished;
 	int				thread_id;
 	int				completed_compiles;
-	struct timespec	start;
+	int 			compile_start;
 	struct timespec program_start;
 	t_arg			*arg;
 	pthread_mutex_t	*logging;
 	t_dongle		*dongle_left;
 	t_dongle		*dongle_right;
-	pthread_mutex_t active_lock;
+	pthread_mutex_t *active_lock;
+	t_heap			*queue;
 
 }	t_thread;
 
@@ -103,6 +106,9 @@ void	delete_value(t_heap *queue, t_node value);
 void	heapify(t_heap *queue, int i);
 void	display(t_heap *queue);
 t_node	pop(t_heap *queue);
+
+//edf
+void request_edf(t_thread *thread, t_heap *heap);
 
 // Parser function
 t_arg			arguments(char **arg_str);
