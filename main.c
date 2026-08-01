@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:54 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 20:18:25 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 20:22:57 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int main(int ac, char *av[])
 	// Create and join threads
 	create_threads(&args, &table, data);
 	join_threads(&table, args.n_coders);
-
+	free(data);
 	cleanup(data, &table);
 	pthread_exit(NULL);
 	return (1);

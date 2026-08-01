@@ -53,7 +53,7 @@ void cleanup(t_thread *data, t_table *table)
 	{
 		pthread_mutex_destroy(&table->dongles[i].lock);
 		pthread_cond_destroy(&table->dongles[i].cond);
-		free(&table->dongles[i].thread_queue.heap);
+		free(table->dongles[i].thread_queue.heap);
 		i++;
 	}
 	pthread_mutex_destroy(&table->active_lock);
