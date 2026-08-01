@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:51:14 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 18:36:23 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 20:04:06 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,19 +35,20 @@ t_dongle	*init_mutex(t_arg arg)
 	while (i < arg.n_dongles)
 	{
 		pthread_mutex_init(&dongles[i].lock, NULL);
+		pthread_cond_init(&dongles[i].cond, NULL);
+		init_heap(dongles[i].thread_queue, 2);
 		i++;
 	}
 	return (dongles);
 }
 void allocated_values(int t, t_thread *data, t_arg *args, t_table *table)
 {
-	data[t].active_lock = &table->active_lock;
+	data[t].table = table;
 	data[t].compile_start = 0;
 	data[t].is_dead = 0;
 	data[t].is_finished = 0;
 	data[t].thread_id = t;
 	data[t].arg = args;
-	data[t].logging = &table->log_lock;
 	data[t].completed_compiles = 0;
 	if (t == 0)
 		data[t].dongle_left = &table->dongles[args->n_dongles - 1];
@@ -73,7 +74,7 @@ int	create_threads(t_arg *args, t_table *table,
 		
 		t++;
 	}
-	rc = pthread_create(&table->monitorig, NULL, check_threads, data);
+	rc = pthread_create(&table->monitoring, NULL, check_threads, data);
 	if (rc)
 		return (1);
 	return (0);
@@ -89,7 +90,7 @@ int	join_threads(t_table *table, int n_coders)
 		pthread_join(table->coders[i], NULL);
 		i++;
 	}
-	pthread_join(table->monitorig, NULL);
+	pthread_join(table->monitoring, NULL);
 	return (0);
 }
 

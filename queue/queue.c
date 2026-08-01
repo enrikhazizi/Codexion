@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 17:54:48 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 18:33:05 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 20:05:05 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,9 @@ void heapify(t_heap *queue, int i)
     left = 2 * i + 1;
     right = 2 * i + 2;
 
-    if(left < queue->size && heap[left].time_left < heap[smallest].time_left)
+    if(left < queue->size && heap[left].value < heap[smallest].value)
         smallest = left;
-    if(right < queue->size && heap[right].time_left < heap[smallest].time_left)
+    if(right < queue->size && heap[right].value < heap[smallest].value)
         smallest = right;
     
     if(smallest != i)
@@ -47,7 +47,7 @@ void insert(t_heap *queue, t_node value)
     heap[queue->size] = value;
     queue->size++;
     
-    while(index > 0 && heap[(index - 1) / 2].time_left > heap[index].time_left)
+    while(index > 0 && heap[(index - 1) / 2].value > heap[index].value)
     {
         swap(&heap[index], &heap[(index - 1) / 2]);
         index = (index - 1) / 2;
@@ -66,7 +66,7 @@ void delete_value(t_heap *queue, t_node value)
 
     while(i < queue->size)
     {
-        if (heap[i].thread_id == value.thread_id)
+        if (heap[i].tid == value.tid)
         {
             index = i;
             break;
@@ -89,7 +89,7 @@ void display(t_heap *queue)
     i = 0;
     while (i < queue->size)
     {
-        printf("(id:%d, t:%d) ", queue->heap[i].thread_id, queue->heap[i].time_left);
+        printf("(id:%d, t:%d) ", queue->heap[i].tid, queue->heap[i].tid);
         i++;
     }
     printf("\n");

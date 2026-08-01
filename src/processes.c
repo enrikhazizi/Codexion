@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:31 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 19:28:40 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/01 19:50:30 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,9 @@ void	compile(t_thread *tid)
 	
 	
 
-	pthread_mutex_lock(tid->active_lock);
-	tid->compile_start = measure_time(&tid->program_start);
-	pthread_mutex_unlock(tid->active_lock);
+	pthread_mutex_lock(&tid->table->active_lock);
+	tid->compile_start = measure_time(&tid->table->program_start);
+	pthread_mutex_unlock(&tid->table->active_lock);
 
 	// Logging
 	
@@ -57,9 +57,9 @@ void	*main_function(void *data)
 		compile(tid);
 		start_cooldown(tid);
 		
-		pthread_mutex_lock(tid->active_lock);
+		pthread_mutex_lock(&tid->table->active_lock);
 		tid->completed_compiles++;
-		pthread_mutex_unlock(tid->active_lock);
+		pthread_mutex_unlock(&tid->table->active_lock);
 		
 		debugging(tid);
 		refactoring(tid);
@@ -86,15 +86,15 @@ void	*check_threads(void *data)
 		{
 			if (tid[i].completed_compiles < tid[0].arg->compiles_required)
 				all_done = 0;
-			pthread_mutex_lock(tid[i].active_lock);
-			elapsed = measure_time(&tid[i].program_start) - tid[i].compile_start;
-			pthread_mutex_unlock(tid[i].active_lock);			
+			pthread_mutex_lock(&tid[i].table->active_lock);
+			elapsed = measure_time(&tid[i].table->program_start) - tid[i].compile_start;
+			pthread_mutex_unlock(&tid[i].table->active_lock);			
 			if (elapsed >= tid[i].arg->burnout)
 			{
-				pthread_mutex_lock(tid[i].logging);
+				pthread_mutex_lock(&tid[i].table->log_lock);
 				tid[i].is_dead = 1;
-				printf("%d %d burned out\n", measure_time(&tid[i].program_start), tid[i].thread_id);
-				pthread_mutex_unlock(tid[i].logging);
+				printf("%d %d burned out\n", measure_time(&tid[i].table->program_start), tid[i].thread_id);
+				pthread_mutex_unlock(&tid[i].table->log_lock);
 				i = -1;
 				break ;
 			}

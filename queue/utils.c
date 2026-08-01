@@ -23,16 +23,16 @@ void print_log(t_thread *tid, char *msg)
 	int time;
 
 	
-	pthread_mutex_lock(tid->logging);
-	time = measure_time(&tid->program_start);
+	pthread_mutex_lock(&tid->table->log_lock);
+	time = measure_time(&tid->table->program_start);
 	if (tid->is_dead)
 	{
-		pthread_mutex_unlock(tid->logging);
+		pthread_mutex_unlock(&tid->table->log_lock);
 		return ;
 	}
 	printf("%d %d %s\n", time , tid->thread_id, msg);
 
-	pthread_mutex_unlock(tid->logging);
+	pthread_mutex_unlock(&tid->table->log_lock);
 }
 
 int measure_time(struct timespec *time)
@@ -44,7 +44,7 @@ int measure_time(struct timespec *time)
              + (now.tv_nsec - time->tv_nsec) / 1000000; 
 }
 
-void destroy_mutex(t_thread *data, t_table *table)
+void cleanup(t_thread *data, t_table *table)
 {
 	int i;
 
@@ -52,11 +52,14 @@ void destroy_mutex(t_thread *data, t_table *table)
 	while (i < data->arg->n_dongles)
 	{
 		pthread_mutex_destroy(&table->dongles[i].lock);
+		pthread_cond_destroy(&table->dongles[i].cond);
+		free(&table->dongles[i].thread_queue);
 		i++;
 	}
-	pthread_mutex_destroy(data->active_lock);
+	pthread_mutex_destroy(&table->active_lock);
 	pthread_mutex_destroy(&table->log_lock);
-	
+	free(&table->coders);
+
 }
 
 void start_cooldown(t_thread *coder)
