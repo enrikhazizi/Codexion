@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:51:14 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 18:32:25 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 18:57:16 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ void	allocated_values(int t, t_thread *data, t_arg *args, t_table *table)
 	data[t].compile_start = 0;
 	data[t].is_dead = 0;
 	data[t].is_finished = 0;
-	data[t].thread_id = t;
+	data[t].thread_id = t + 1;
 	data[t].arg = args;
 	data[t].completed_compiles = 0;
 	if (t == 0)
