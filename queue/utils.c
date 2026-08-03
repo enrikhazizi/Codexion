@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/03 18:36:06 by ehazizi           #+#    #+#             */
+/*   Updated: 2026/08/03 18:38:03 by ehazizi          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "codexion.h"
 
 void	swap(t_node *a, t_node *b)
@@ -17,11 +29,10 @@ void	init_heap(t_heap *queue, int size)
 		return ;
 }
 
+void	print_log(t_thread *tid, char *msg)
+{
+	int	time;
 
-void print_log(t_thread *tid, char *msg)
-{	
-	int time;
-	
 	pthread_mutex_lock(&tid->table->log_lock);
 	time = measure_time(&tid->table->program_start);
 	if (tid->is_dead)
@@ -29,32 +40,6 @@ void print_log(t_thread *tid, char *msg)
 		pthread_mutex_unlock(&tid->table->log_lock);
 		return ;
 	}
-	printf("%d %d %s\n", time , tid->thread_id, msg);
+	printf("%d %d %s\n", time, tid->thread_id, msg);
 	pthread_mutex_unlock(&tid->table->log_lock);
-}
-
-int measure_time(struct timespec *time)
-{
-	struct timespec now;
-	
-	clock_gettime(CLOCK_MONOTONIC, &now);
-	return (now.tv_sec - time->tv_sec) * 1000
-             + (now.tv_nsec - time->tv_nsec) / 1000000; 
-}
-
-void cleanup(t_thread *data, t_table *table)
-{
-	int i;
-
-	i = 0;
-	while (i < data->arg->n_dongles)
-	{
-		pthread_mutex_destroy(&table->dongles[i].lock);
-		pthread_cond_destroy(&table->dongles[i].cond);
-		free(table->dongles[i].thread_queue.heap);
-		i++;
-	}
-	pthread_mutex_destroy(&table->active_lock);
-	pthread_mutex_destroy(&table->log_lock);
-	free(table->coders);
 }

@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 00:00:12 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 18:05:19 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 18:41:49 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,29 +23,29 @@
 # include <unistd.h>
 # include <time.h>
 
-
 // prioity queue nodes
 typedef struct s_node
 {
-	int tid;
-	int value;
-} t_node;
+	int	tid;
+	int	value;
+}	t_node;
 
 // Priority queue 
 typedef struct s_heap
 {
 	t_node	*heap;
-	int		size; 
-} t_heap;
+	int		size;
+}	t_heap;
 
 typedef struct s_dongle
 {
-	pthread_mutex_t lock;
-	pthread_cond_t  cond;
-	t_heap 			thread_queue;
+	pthread_mutex_t	lock;
+	pthread_cond_t	cond;
+	t_heap			thread_queue;
 	int				thread_id;
 	int				available_at;
-} t_dongle;
+}	t_dongle;
+
 typedef struct s_arg
 {
 	int		n_coders;
@@ -63,11 +63,11 @@ typedef struct s_table
 {
 	pthread_t		*coders;
 	t_dongle		*dongles;
-	struct timespec program_start;
-	pthread_mutex_t active_lock;
-	pthread_mutex_t log_lock;
+	struct timespec	program_start;
+	pthread_mutex_t	active_lock;
+	pthread_mutex_t	log_lock;
 	pthread_t		monitoring;
-	
+
 }	t_table;
 
 // Structure for per-thread data
@@ -77,7 +77,7 @@ typedef struct s_thread
 	int				is_finished;
 	int				thread_id;
 	int				completed_compiles;
-	int 			compile_start;
+	int				compile_start;
 	t_arg			*arg;
 	t_dongle		*dongle_left;
 	t_dongle		*dongle_right;
@@ -85,20 +85,17 @@ typedef struct s_thread
 
 }	t_thread;
 
-
 void			print_log(t_thread *tid, char *msg);
 int				measure_time(struct timespec *time);
 void			cleanup(t_thread *data, t_table *table);
-
+int				is_finished(t_thread *tid);
 // Priority queue
 void			swap(t_node *a, t_node *b);
 void			init_heap(t_heap *queue, int size);
 void			insert(t_heap *queue, t_node value);
 void			delete_value(t_heap *queue, t_node value);
 void			heapify(t_heap *queue, int i);
-
 t_node			pop(t_heap *queue);
-
 
 void			request_dongle(t_thread *tid, t_dongle *d);
 void			release_dongles(t_dongle *d, t_thread *tid);

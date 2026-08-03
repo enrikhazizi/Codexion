@@ -6,87 +6,81 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 17:54:48 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 21:49:57 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 18:35:47 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-
-void heapify(t_heap *queue, int i)
+void	heapify(t_heap *queue, int i)
 {
-    int smallest;
-    int left;
-    int right;
-    t_node *heap;
+	int		smallest;
+	int		left;
+	int		right;
+	t_node	*heap;
 
-    heap = queue->heap;
-    smallest = i;
-    left = 2 * i + 1;
-    right = 2 * i + 2;
-
-    if(left < queue->size && heap[left].value < heap[smallest].value)
-        smallest = left;
-    if(right < queue->size && heap[right].value < heap[smallest].value)
-        smallest = right;
-    
-    if(smallest != i)
-    {
-        swap(&heap[i], &heap[smallest]);
-        heapify(queue, smallest);
-    }
+	heap = queue->heap;
+	smallest = i;
+	left = 2 * i + 1;
+	right = 2 * i + 2;
+	if (left < queue->size && heap[left].value < heap[smallest].value)
+		smallest = left;
+	if (right < queue->size && heap[right].value < heap[smallest].value)
+		smallest = right;
+	if (smallest != i)
+	{
+		swap(&heap[i], &heap[smallest]);
+		heapify(queue, smallest);
+	}
 }
 
-void insert(t_heap *queue, t_node value)
+void	insert(t_heap *queue, t_node value)
 {
-    t_node *heap;
-    int index;
-    
-    heap = queue->heap;
-    index = queue->size;
-    heap[queue->size] = value;
-    queue->size++;
-    
-    while(index > 0 && heap[(index - 1) / 2].value > heap[index].value)
-    {
-        swap(&heap[index], &heap[(index - 1) / 2]);
-        index = (index - 1) / 2;
-    }
+	t_node	*heap;
+	int		index;
+
+	heap = queue->heap;
+	index = queue->size;
+	heap[queue->size] = value;
+	queue->size++;
+	while (index > 0 && heap[(index - 1) / 2].value > heap[index].value)
+	{
+		swap(&heap[index], &heap[(index - 1) / 2]);
+		index = (index - 1) / 2;
+	}
 }
 
-void delete_value(t_heap *queue, t_node value)
+void	delete_value(t_heap *queue, t_node value)
 {
-    t_node *heap;
-    int index;
-    int i;
+	t_node	*heap;
+	int		index;
+	int		i;
 
-    heap = queue->heap;
-    index = -1;
-    i = 0;
-
-    while(i < queue->size)
-    {
-        if (heap[i].tid == value.tid)
-        {
-            index = i;
-            break;
-        }
-        i++;
-    }
-    if (index == -1)
-        return ;
-    
-    heap[index] = heap[queue->size - 1];
-    queue->size--;
-    heapify(queue, index);
-    return ;
+	heap = queue->heap;
+	index = -1;
+	i = 0;
+	while (i < queue->size)
+	{
+		if (heap[i].tid == value.tid)
+		{
+			index = i;
+			break ;
+		}
+		i++;
+	}
+	if (index == -1)
+		return ;
+	heap[index] = heap[queue->size - 1];
+	queue->size--;
+	heapify(queue, index);
+	return ;
 }
 
-t_node pop(t_heap *queue)
+t_node	pop(t_heap *queue)
 {
-    t_node smallest;
+	t_node	smallest;
 
-    smallest = queue->heap[0];
-    delete_value(queue, smallest);
-    return smallest;
+	smallest = queue->heap[0];
+	delete_value(queue, smallest);
+	return (smallest);
 }

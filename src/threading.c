@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:51:14 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 17:44:46 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 18:32:25 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@ pthread_t	*init_coders(t_arg arg)
 		return (NULL);
 	return (coders);
 }
-
 
 t_dongle	*init_mutex(t_arg arg)
 {
@@ -43,7 +42,8 @@ t_dongle	*init_mutex(t_arg arg)
 	}
 	return (dongles);
 }
-void allocated_values(int t, t_thread *data, t_arg *args, t_table *table)
+
+void	allocated_values(int t, t_thread *data, t_arg *args, t_table *table)
 {
 	data[t].table = table;
 	data[t].compile_start = 0;
@@ -66,14 +66,12 @@ int	create_threads(t_arg *args, t_table *table,
 	int		rc;
 
 	t = 0;
-	
 	while (t < args->n_coders)
 	{
 		allocated_values(t, data, args, table);
 		rc = pthread_create(&table->coders[t], NULL, main_function, &data[t]);
 		if (rc)
 			return (1);
-		
 		t++;
 	}
 	rc = pthread_create(&table->monitoring, NULL, check_threads, data);
@@ -95,4 +93,3 @@ int	join_threads(t_table *table, int n_coders)
 	pthread_join(table->monitoring, NULL);
 	return (0);
 }
-
