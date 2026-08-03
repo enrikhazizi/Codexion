@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:31 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 17:36:34 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 17:42:16 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ void	*check_threads(void *data)
 			if (elapsed >= tid[i].arg->burnout)
 			{
 				tid[i].is_dead = 1;
-				print_log(tid, "burned out");
+				print_log(&tid[i], "burned out");
 				i = -1;
 				break ;
 			}
@@ -112,8 +112,9 @@ void	*check_threads(void *data)
 	while (i < tid[0].arg->n_coders)
 	{
 		pthread_mutex_lock(&tid[i].table->active_lock);
-		tid[i++].is_finished = 1;
+		tid[i].is_finished = 1;
 		pthread_mutex_unlock(&tid[i].table->active_lock);
+		i++;
 	}
 	pthread_exit(NULL);
 }

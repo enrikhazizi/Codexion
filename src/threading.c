@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:51:14 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 20:55:29 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 17:44:46 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ t_dongle	*init_mutex(t_arg arg)
 	{
 		pthread_mutex_init(&dongles[i].lock, NULL);
 		pthread_cond_init(&dongles[i].cond, NULL);
+		dongles[i].available_at = 0;
 		dongles[i].thread_id = -1;
 		init_heap(&dongles[i].thread_queue, 2);
 		i++;

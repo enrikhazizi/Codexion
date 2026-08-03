@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/31 23:23:11 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 17:37:40 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 17:47:37 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,8 +56,8 @@ void request_fifo(t_thread *tid, t_dongle *d)
 	pthread_mutex_lock(&d->lock);
 	pthread_mutex_lock(&tid->table->active_lock);
 	counter++;
-	pthread_mutex_unlock(&tid->table->active_lock);
 	new_node = (t_node){tid->thread_id, counter};
+	pthread_mutex_unlock(&tid->table->active_lock);
 	insert(&d->thread_queue, new_node);
 	while(!can_take(tid, d))
 		pthread_cond_wait(&d->cond, &d->lock);
