@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 00:00:12 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 21:55:20 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 17:19:27 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,6 @@ typedef struct s_thread
 void			print_log(t_thread *tid, char *msg);
 int				measure_time(struct timespec *time);
 void			cleanup(t_thread *data, t_table *table);
-void			start_cooldown(t_thread *coder);
 
 // Priority queue
 void			swap(t_node *a, t_node *b);
@@ -100,6 +99,8 @@ void			heapify(t_heap *queue, int i);
 void			display(t_heap *queue);
 t_node			pop(t_heap *queue);
 
+//scheduler
+void scheduler(t_thread *tid, t_dongle *d);
 //edf
 void 			request_edf(t_thread *tid, t_dongle *d);
 void 			release_dongles(t_dongle *d, t_thread *tid);

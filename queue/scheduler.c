@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/31 23:23:11 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 21:55:44 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 17:18:57 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,10 @@
 
 static bool can_take(t_thread *tid, t_dongle *d)
 {
-	return ((d->thread_id == -1) && (d->thread_queue.heap[0].tid == tid->thread_id));
+	int cooldown;
+
+	cooldown = measure_time(&tid->table->program_start);
+	return ((d->thread_id == -1) && (d->thread_queue.heap[0].tid == tid->thread_id) && cooldown >= d->available_at);
 }
 
 void request_edf(t_thread *tid, t_dongle *d)
@@ -47,10 +50,12 @@ void release_dongles(t_dongle *d, t_thread *tid)
 void request_fifo(t_thread *tid, t_dongle *d)
 {
 	t_node new_node;
-	int deadline;
+	static int counter;
+
 	
 	pthread_mutex_lock(&d->lock);
-	new_node = (t_node){tid->thread_id, };
+	counter++;
+	new_node = (t_node){tid->thread_id, counter};
 	insert(&d->thread_queue, new_node);
 	while(!can_take(tid, d))
 		pthread_cond_wait(&d->cond, &d->lock);
@@ -58,4 +63,12 @@ void request_fifo(t_thread *tid, t_dongle *d)
 	pop(&d->thread_queue);
 	pthread_mutex_unlock(&d->lock);
 	print_log(tid,"has taken a dongle");
+}
+
+void scheduler(t_thread *tid, t_dongle *d)
+{
+	if (strcmp(tid->arg->scheduler, "fifo") == 0)
+		request_fifo(tid, d);
+	else if (strcmp(tid->arg->scheduler, "edf") == 0)
+		request_edf(tid, d);
 }

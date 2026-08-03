@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:31 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/01 21:49:21 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 17:24:37 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,13 +16,13 @@ void	compile(t_thread *tid)
 {
 	if (tid->thread_id == tid->arg->n_coders - 1)
 	{
-		request_dongle(tid, tid->dongle_left);
-		request_dongle(tid, tid->dongle_right);
+		scheduler(tid, tid->dongle_left);
+		scheduler(tid, tid->dongle_right);
 	}
 	else
 	{
-		request_dongle(tid, tid->dongle_right);
-		request_dongle(tid, tid->dongle_left);
+		scheduler(tid, tid->dongle_right);
+		scheduler(tid, tid->dongle_left);
 	}
 
 	pthread_mutex_lock(&tid->table->active_lock);
@@ -102,13 +102,15 @@ void	*check_threads(void *data)
 			}
 			i++;
 		}
+		usleep(200000);
 		if (i == -1)
 			break ;
 		if (all_done)
 			break ;
 	}
 	i = 0;
+	
 	while (i < tid[0].arg->n_coders)
-		tid[i++].is_finished = 1;
+			tid[i++].is_finished = 1;
 	pthread_exit(NULL);
 }
