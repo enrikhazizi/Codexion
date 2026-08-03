@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/31 23:23:11 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 18:48:07 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 18:55:23 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,21 +53,23 @@ void	request_dongle(t_thread *tid, t_dongle *d)
 
 t_node	create_node(t_thread *tid)
 {
-	int			deadline;
-	static int	counter;
+	int				deadline;
+	static int		counter;
+	t_node			new_node;
 
 	pthread_mutex_lock(&tid->table->active_lock);
 	if (strcmp(tid->arg->scheduler, "edf") == 0)
 	{
 		deadline = tid->compile_start + tid->arg->burnout;
-		return ((t_node){tid->thread_id, deadline});
+		new_node = ((t_node){tid->thread_id, deadline});
 	}
 	else
 	{
 		counter++;
-		return ((t_node){tid->thread_id, counter});
+		new_node = ((t_node){tid->thread_id, counter});
 	}
 	pthread_mutex_unlock(&tid->table->active_lock);
+	return (new_node);
 }
 
 void	release_dongles(t_dongle *d, t_thread *tid)
