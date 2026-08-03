@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/03 19:04:08 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 19:07:45 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 20:44:42 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,6 @@ void	*check_threads(void *data)
 				break ;
 			i++;
 		}
-		usleep(1000);
 		if (i < tid[0].arg->n_coders || all_done)
 			break ;
 	}
