@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/03 18:36:33 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 18:39:51 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 19:08:02 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,4 +48,21 @@ int	is_finished(t_thread *tid)
 	val = tid->is_finished;
 	pthread_mutex_unlock(&tid->table->active_lock);
 	return (val);
+}
+
+t_node	create_node(t_thread *tid)
+{
+	t_node		node;
+	static int	counter;
+
+	pthread_mutex_lock(&tid->table->active_lock);
+	if (strcmp(tid->arg->scheduler, "edf") == 0)
+		node = (t_node){tid->thread_id, tid->compile_start + tid->arg->burnout};
+	else
+	{
+		counter++;
+		node = (t_node){tid->thread_id, counter};
+	}
+	pthread_mutex_unlock(&tid->table->active_lock);
+	return (node);
 }

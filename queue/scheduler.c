@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/31 23:23:11 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 18:55:23 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 19:09:10 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,23 +32,6 @@ static void	make_deadline(struct timespec *ts, int ms_from_now)
 	ts->tv_nsec = total_nsec % 1000000000L;
 }
 
-static t_node	create_node(t_thread *tid)
-{
-	t_node		node;
-	static int	counter;
-
-	pthread_mutex_lock(&tid->table->active_lock);
-	if (strcmp(tid->arg->scheduler, "edf") == 0)
-		node = (t_node){tid->thread_id, tid->compile_start + tid->arg->burnout};
-	else
-	{
-		counter++;
-		node = (t_node){tid->thread_id, counter};
-	}
-	pthread_mutex_unlock(&tid->table->active_lock);
-	return (node);
-}
-
 void	request_dongle(t_thread *tid, t_dongle *d)
 {
 	t_node			new_node;
@@ -72,27 +55,6 @@ void	request_dongle(t_thread *tid, t_dongle *d)
 	pop(&d->thread_queue);
 	pthread_mutex_unlock(&d->lock);
 	print_log(tid, "has taken a dongle");
-}
-
-t_node	create_node(t_thread *tid)
-{
-	int				deadline;
-	static int		counter;
-	t_node			new_node;
-
-	pthread_mutex_lock(&tid->table->active_lock);
-	if (strcmp(tid->arg->scheduler, "edf") == 0)
-	{
-		deadline = tid->compile_start + tid->arg->burnout;
-		new_node = ((t_node){tid->thread_id, deadline});
-	}
-	else
-	{
-		counter++;
-		new_node = ((t_node){tid->thread_id, counter});
-	}
-	pthread_mutex_unlock(&tid->table->active_lock);
-	return (new_node);
 }
 
 void	release_dongles(t_dongle *d, t_thread *tid)

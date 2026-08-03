@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 00:00:12 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 18:55:35 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 19:08:23 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,6 +85,9 @@ typedef struct s_thread
 
 }	t_thread;
 
+void			wake_dongles(t_table *table, int n);
+int				check_burnout(t_thread *tid, int i);
+void			stop_simulation(t_thread *tid);
 void			print_log(t_thread *tid, char *msg);
 int				measure_time(struct timespec *time);
 void			cleanup(t_thread *data, t_table *table);
