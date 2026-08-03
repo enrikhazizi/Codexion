@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 00:00:12 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 19:08:23 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 19:31:22 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,6 +93,8 @@ int				measure_time(struct timespec *time);
 void			cleanup(t_thread *data, t_table *table);
 int				is_finished(t_thread *tid);
 t_node			create_node(t_thread *tid);
+int				higher_priority(t_node a, t_node b);
+
 // Priority queue
 void			swap(t_node *a, t_node *b);
 void			init_heap(t_heap *queue, int size);

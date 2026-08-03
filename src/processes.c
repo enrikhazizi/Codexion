@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:31 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 19:06:03 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 19:13:28 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	compile(t_thread *tid)
 {
 	if (tid->dongle_left == tid->dongle_right)
 		return ;
-	if (tid->thread_id == tid->arg->n_coders - 1)
+	if (tid->thread_id == tid->arg->n_coders)
 	{
 		request_dongle(tid, tid->dongle_left);
 		request_dongle(tid, tid->dongle_right);

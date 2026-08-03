@@ -6,11 +6,18 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 17:54:48 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 18:35:47 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 19:29:44 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
+
+int	higher_priority(t_node a, t_node b)
+{
+	if (a.value == b.value)
+		return (a.tid < b.tid);
+	return (a.value < b.value);
+}
 
 void	heapify(t_heap *queue, int i)
 {
@@ -23,9 +30,11 @@ void	heapify(t_heap *queue, int i)
 	smallest = i;
 	left = 2 * i + 1;
 	right = 2 * i + 2;
-	if (left < queue->size && heap[left].value < heap[smallest].value)
+	if (left < queue->size && higher_priority(heap[left],
+			heap[smallest]))
 		smallest = left;
-	if (right < queue->size && heap[right].value < heap[smallest].value)
+	if (right < queue->size && higher_priority(heap[right],
+			heap[smallest]))
 		smallest = right;
 	if (smallest != i)
 	{
@@ -43,7 +52,8 @@ void	insert(t_heap *queue, t_node value)
 	index = queue->size;
 	heap[queue->size] = value;
 	queue->size++;
-	while (index > 0 && heap[(index - 1) / 2].value > heap[index].value)
+	while (index > 0 && higher_priority(heap[index],
+			heap[(index - 1) / 2]))
 	{
 		swap(&heap[index], &heap[(index - 1) / 2]);
 		index = (index - 1) / 2;
