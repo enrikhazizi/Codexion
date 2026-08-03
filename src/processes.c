@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:31 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 17:42:16 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 18:04:55 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,13 +16,13 @@ void	compile(t_thread *tid)
 {
 	if (tid->thread_id == tid->arg->n_coders - 1)
 	{
-		scheduler(tid, tid->dongle_left);
-		scheduler(tid, tid->dongle_right);
+		request_dongle(tid, tid->dongle_left);
+		request_dongle(tid, tid->dongle_right);
 	}
 	else
 	{
-		scheduler(tid, tid->dongle_right);
-		scheduler(tid, tid->dongle_left);
+		request_dongle(tid, tid->dongle_right);
+		request_dongle(tid, tid->dongle_left);
 	}
 
 	pthread_mutex_lock(&tid->table->active_lock);
@@ -86,20 +86,23 @@ void	*check_threads(void *data)
 		all_done = 1;
 		while (i < tid[0].arg->n_coders)
 		{
-			pthread_mutex_lock(&tid->table->active_lock);
+			pthread_mutex_lock(&tid[i].table->active_lock);
 			if (tid[i].completed_compiles < tid[0].arg->compiles_required)
 				all_done = 0;
 			
 			elapsed = measure_time(&tid[i].table->program_start) - tid[i].compile_start;		
+			pthread_mutex_unlock(&tid[i].table->active_lock);
 			if (elapsed >= tid[i].arg->burnout)
 			{
-				tid[i].is_dead = 1;
 				print_log(&tid[i], "burned out");
+				pthread_mutex_lock(&tid[i].table->active_lock);
+				tid[i].is_dead = 1;
+				pthread_mutex_unlock(&tid[i].table->active_lock);
 				i = -1;
 				break ;
 			}
 			i++;
-			pthread_mutex_unlock(&tid->table->active_lock);
+			
 		}
 		usleep(1000);
 		if (i == -1)

@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 00:00:12 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 17:19:27 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 18:05:19 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,14 +96,12 @@ void			init_heap(t_heap *queue, int size);
 void			insert(t_heap *queue, t_node value);
 void			delete_value(t_heap *queue, t_node value);
 void			heapify(t_heap *queue, int i);
-void			display(t_heap *queue);
+
 t_node			pop(t_heap *queue);
 
-//scheduler
-void scheduler(t_thread *tid, t_dongle *d);
-//edf
-void 			request_edf(t_thread *tid, t_dongle *d);
-void 			release_dongles(t_dongle *d, t_thread *tid);
+
+void			request_dongle(t_thread *tid, t_dongle *d);
+void			release_dongles(t_dongle *d, t_thread *tid);
 // Parser function
 t_arg			arguments(char **arg_str);
 int				parse_args(int ac, char **av);

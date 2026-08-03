@@ -24,8 +24,12 @@ void print_log(t_thread *tid, char *msg)
 	
 	pthread_mutex_lock(&tid->table->log_lock);
 	time = measure_time(&tid->table->program_start);
-	if (!tid->is_dead)
-		printf("%d %d %s\n", time , tid->thread_id, msg);
+	if (tid->is_dead)
+	{
+		pthread_mutex_unlock(&tid->table->log_lock);
+		return ;
+	}
+	printf("%d %d %s\n", time , tid->thread_id, msg);
 	pthread_mutex_unlock(&tid->table->log_lock);
 }
 
