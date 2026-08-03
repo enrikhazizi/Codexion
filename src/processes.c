@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:31 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 19:13:28 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 20:40:41 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,12 +58,15 @@ void	*main_function(void *data)
 	while (!is_finished(tid))
 	{
 		compile(tid);
-		pthread_mutex_lock(&tid->table->active_lock);
-		tid->completed_compiles++;
-		pthread_mutex_unlock(&tid->table->active_lock);
+		if (!(tid->dongle_left == tid->dongle_right))
+		{
+			pthread_mutex_lock(&tid->table->active_lock);
+			tid->completed_compiles++;
+			pthread_mutex_unlock(&tid->table->active_lock);
+		}
 		debugging(tid);
 		refactoring(tid);
 	}
-	print_log(tid, "finished working");
+
 	pthread_exit(NULL);
 }

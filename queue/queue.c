@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/28 17:54:48 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 19:29:44 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 20:41:42 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 int	higher_priority(t_node a, t_node b)
 {
-	if (a.value == b.value)
-		return (a.tid < b.tid);
+	// if (a.value == b.value)
+	// 	return (a.tid < b.tid);
 	return (a.value < b.value);
 }
 
