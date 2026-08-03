@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:31 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 17:24:37 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/03 17:36:34 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,23 +86,22 @@ void	*check_threads(void *data)
 		all_done = 1;
 		while (i < tid[0].arg->n_coders)
 		{
+			pthread_mutex_lock(&tid->table->active_lock);
 			if (tid[i].completed_compiles < tid[0].arg->compiles_required)
 				all_done = 0;
-			pthread_mutex_lock(&tid[i].table->active_lock);
-			elapsed = measure_time(&tid[i].table->program_start) - tid[i].compile_start;
-			pthread_mutex_unlock(&tid[i].table->active_lock);			
+			
+			elapsed = measure_time(&tid[i].table->program_start) - tid[i].compile_start;		
 			if (elapsed >= tid[i].arg->burnout)
 			{
-				pthread_mutex_lock(&tid[i].table->log_lock);
 				tid[i].is_dead = 1;
-				printf("%d %d burned out\n", measure_time(&tid[i].table->program_start), tid[i].thread_id);
-				pthread_mutex_unlock(&tid[i].table->log_lock);
+				print_log(tid, "burned out");
 				i = -1;
 				break ;
 			}
 			i++;
+			pthread_mutex_unlock(&tid->table->active_lock);
 		}
-		usleep(200000);
+		usleep(1000);
 		if (i == -1)
 			break ;
 		if (all_done)
@@ -111,6 +110,10 @@ void	*check_threads(void *data)
 	i = 0;
 	
 	while (i < tid[0].arg->n_coders)
-			tid[i++].is_finished = 1;
+	{
+		pthread_mutex_lock(&tid[i].table->active_lock);
+		tid[i++].is_finished = 1;
+		pthread_mutex_unlock(&tid[i].table->active_lock);
+	}
 	pthread_exit(NULL);
 }
