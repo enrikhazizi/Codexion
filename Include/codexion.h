@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 00:00:12 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 19:31:22 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/04 18:45:46 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ typedef struct s_node
 {
 	int	tid;
 	int	value;
-	int tie;
+	int	tie;
 }	t_node;
 
 // Priority queue 
@@ -105,7 +105,6 @@ void			delete_value(t_heap *queue, t_node value);
 void			heapify(t_heap *queue, int i);
 t_node			pop(t_heap *queue);
 
-void			request_dongle(t_thread *tid, t_dongle *d);
 void			request_both_dongles(t_thread *tid, t_dongle *a, t_dongle *b);
 void			release_dongles(t_dongle *d, t_thread *tid);
 // Parser function

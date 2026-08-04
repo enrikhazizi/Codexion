@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:31 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 21:08:59 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/04 18:46:13 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,8 @@ void	compile(t_thread *tid)
 
 void	debugging(t_thread *tid)
 {
+	if (tid->dongle_left == tid->dongle_right)
+		return ;
 	print_log(tid, "is debugging");
 	usleep(tid->arg->debug);
 	return ;
@@ -36,6 +38,8 @@ void	debugging(t_thread *tid)
 
 void	refactoring(t_thread *tid)
 {
+	if (tid->dongle_left == tid->dongle_right)
+		return ;
 	print_log(tid, "is refactoring");
 	usleep(tid->arg->refactor);
 	return ;
@@ -58,6 +62,5 @@ void	*main_function(void *data)
 		debugging(tid);
 		refactoring(tid);
 	}
-
 	pthread_exit(NULL);
 }
