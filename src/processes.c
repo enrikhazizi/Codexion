@@ -16,7 +16,16 @@ void	compile(t_thread *tid)
 {
 	if (tid->dongle_left == tid->dongle_right)
 		return ;
-	request_both_dongles(tid, tid->dongle_left, tid->dongle_right);
+	if (tid->thread_id == tid->arg->n_coders)
+	{
+		request_dongle(tid, tid->dongle_left);
+		request_dongle(tid, tid->dongle_right);
+	}
+	else
+	{
+		request_dongle(tid, tid->dongle_right);
+		request_dongle(tid, tid->dongle_left);
+	}
 	pthread_mutex_lock(&tid->table->active_lock);
 	tid->compile_start = measure_time(&tid->table->program_start);
 	pthread_mutex_unlock(&tid->table->active_lock);
