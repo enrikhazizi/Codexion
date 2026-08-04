@@ -12,15 +12,6 @@
 
 #include "codexion.h"
 
-int	measure_time(struct timespec *time)
-{
-	struct timespec	now;
-
-	clock_gettime(CLOCK_MONOTONIC, &now);
-	return ((now.tv_sec - time->tv_sec) * 1000
-		+ (now.tv_nsec - time->tv_nsec) / 1000000);
-}
-
 void	cleanup(t_thread *data, t_table *table)
 {
 	int	i;
@@ -61,17 +52,47 @@ t_node	create_node(t_thread *tid)
 		node = (t_node){tid->thread_id,
 			tid->compile_start + tid->arg->burnout, counter};
 	else
-		node = (t_node){tid->thread_id, counter, counter};   // was -counter
+		node = (t_node){tid->thread_id, counter, counter};
 	pthread_mutex_unlock(&tid->table->active_lock);
 	return (node);
 }
 
-void	make_deadline(struct timespec *ts, int ms_from_now)
+void	set_queue_state(t_dongle *a, t_dongle *b, t_node n, int add)
 {
-	long	total_nsec;
+	lock_pair(a, b);
+	if (add)
+	{
+		insert(&a->thread_queue, n);
+		insert(&b->thread_queue, n);
+	}
+	else
+	{
+		delete_value(&a->thread_queue, n);
+		delete_value(&b->thread_queue, n);
+	}
+	pthread_mutex_unlock(&a->lock);
+	pthread_mutex_unlock(&b->lock);
+}
 
-	clock_gettime(CLOCK_REALTIME, ts);
-	total_nsec = ts->tv_nsec + (long)ms_from_now * 1000000L;
-	ts->tv_sec += total_nsec / 1000000000L;
-	ts->tv_nsec = total_nsec % 1000000000L;
+int	wait_until_granted(t_thread *tid, t_dongle *a, t_dongle *b)
+{
+	struct timespec	ts;
+	int				granted;
+
+	granted = 0;
+	while (!is_finished(tid) && !granted)
+	{
+		lock_pair(a, b);
+		granted = try_grab(tid, a, b);
+		pthread_mutex_unlock(&a->lock);
+		pthread_mutex_unlock(&b->lock);
+		if (!granted)
+		{
+			make_deadline(&ts, 1);
+			pthread_mutex_lock(&a->lock);
+			pthread_cond_timedwait(&a->cond, &a->lock, &ts);
+			pthread_mutex_unlock(&a->lock);
+		}
+	}
+	return (granted);
 }
