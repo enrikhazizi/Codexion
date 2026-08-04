@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:51:04 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 18:08:46 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/04 20:09:09 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ int	parse_args(int ac, char **av)
 			return (1);
 		i++;
 	}
-	if (strcmp("edf", av[8]) != 0 && strcmp("lifo", av[8]) != 0)
+	if (strcmp("edf", av[8]) != 0 && strcmp("fifo", av[8]) != 0)
 	{
 		fprintf(stderr, "Error: Input valid strategy\n");
 		return (1);

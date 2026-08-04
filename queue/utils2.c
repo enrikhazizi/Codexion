@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/03 18:36:33 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/03 19:08:02 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/04 21:43:01 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ t_node	create_node(t_thread *tid)
 		node = (t_node){tid->thread_id,
 			tid->compile_start + tid->arg->burnout, counter};
 	else
-		node = (t_node){tid->thread_id, -counter, 0};
+		node = (t_node){tid->thread_id, counter, counter};   // was -counter
 	pthread_mutex_unlock(&tid->table->active_lock);
 	return (node);
 }
