@@ -28,6 +28,7 @@ typedef struct s_node
 {
 	int	tid;
 	int	value;
+	int tie;
 }	t_node;
 
 // Priority queue 
@@ -94,7 +95,8 @@ void			cleanup(t_thread *data, t_table *table);
 int				is_finished(t_thread *tid);
 t_node			create_node(t_thread *tid);
 int				higher_priority(t_node a, t_node b);
-
+bool			can_take_both(t_thread *tid, t_dongle *a, t_dongle *b);
+void			make_deadline(struct timespec *ts, int ms_from_now);
 // Priority queue
 void			swap(t_node *a, t_node *b);
 void			init_heap(t_heap *queue, int size);
@@ -104,6 +106,7 @@ void			heapify(t_heap *queue, int i);
 t_node			pop(t_heap *queue);
 
 void			request_dongle(t_thread *tid, t_dongle *d);
+void			request_both_dongles(t_thread *tid, t_dongle *a, t_dongle *b);
 void			release_dongles(t_dongle *d, t_thread *tid);
 // Parser function
 t_arg			arguments(char **arg_str);

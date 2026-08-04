@@ -22,14 +22,78 @@ static bool	can_take(t_thread *tid, t_dongle *d)
 		&& cooldown >= d->available_at);
 }
 
-static void	make_deadline(struct timespec *ts, int ms_from_now)
+bool	can_take_both(t_thread *tid, t_dongle *a, t_dongle *b)
 {
-	long	total_nsec;
+	int	cooldown;
 
-	clock_gettime(CLOCK_REALTIME, ts);
-	total_nsec = ts->tv_nsec + (long)ms_from_now * 1000000L;
-	ts->tv_sec += total_nsec / 1000000000L;
-	ts->tv_nsec = total_nsec % 1000000000L;
+	if (a->thread_queue.size == 0 || b->thread_queue.size == 0)
+		return (false);
+	cooldown = measure_time(&tid->table->program_start);
+	return (a->thread_id == -1 && b->thread_id == -1
+		&& a->thread_queue.heap[0].tid == tid->thread_id
+		&& b->thread_queue.heap[0].tid == tid->thread_id
+		&& cooldown >= a->available_at
+		&& cooldown >= b->available_at);
+}
+
+static void	lock_pair(t_dongle *a, t_dongle *b)
+{
+	if (a < b)
+	{
+		pthread_mutex_lock(&a->lock);
+		pthread_mutex_lock(&b->lock);
+	}
+	else
+	{
+		pthread_mutex_lock(&b->lock);
+		pthread_mutex_lock(&a->lock);
+	}
+}
+
+static int	try_grab(t_thread *tid, t_dongle *a, t_dongle *b)
+{
+	t_node	na;
+	t_node	nb;
+
+	na = create_node(tid);
+	nb = create_node(tid);
+	insert(&a->thread_queue, na);
+	insert(&b->thread_queue, nb);
+	if (!can_take_both(tid, a, b))
+	{
+		delete_value(&a->thread_queue, na);
+		delete_value(&b->thread_queue, nb);
+		return (0);
+	}
+	a->thread_id = tid->thread_id;
+	b->thread_id = tid->thread_id;
+	pop(&a->thread_queue);
+	pop(&b->thread_queue);
+	return (1);
+}
+
+void	request_both_dongles(t_thread *tid, t_dongle *a, t_dongle *b)
+{
+	struct timespec	ts;
+
+	while (!is_finished(tid))
+	{
+		lock_pair(a, b);
+		if (try_grab(tid, a, b))
+		{
+			pthread_mutex_unlock(&a->lock);
+			pthread_mutex_unlock(&b->lock);
+			print_log(tid, "has taken a dongle");
+			print_log(tid, "has taken a dongle");
+			return ;
+		}
+		pthread_mutex_unlock(&a->lock);
+		pthread_mutex_unlock(&b->lock);
+		make_deadline(&ts, 1);
+		pthread_mutex_lock(&a->lock);
+		pthread_cond_timedwait(&a->cond, &a->lock, &ts);
+		pthread_mutex_unlock(&a->lock);
+	}
 }
 
 void	request_dongle(t_thread *tid, t_dongle *d)

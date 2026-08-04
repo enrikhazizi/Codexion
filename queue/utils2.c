@@ -56,13 +56,22 @@ t_node	create_node(t_thread *tid)
 	static int	counter;
 
 	pthread_mutex_lock(&tid->table->active_lock);
+	counter++;
 	if (strcmp(tid->arg->scheduler, "edf") == 0)
-		node = (t_node){tid->thread_id, tid->compile_start + tid->arg->burnout};
+		node = (t_node){tid->thread_id,
+			tid->compile_start + tid->arg->burnout, counter};
 	else
-	{
-		counter++;
-		node = (t_node){tid->thread_id, counter};
-	}
+		node = (t_node){tid->thread_id, counter, 0};
 	pthread_mutex_unlock(&tid->table->active_lock);
 	return (node);
+}
+
+void	make_deadline(struct timespec *ts, int ms_from_now)
+{
+	long	total_nsec;
+
+	clock_gettime(CLOCK_REALTIME, ts);
+	total_nsec = ts->tv_nsec + (long)ms_from_now * 1000000L;
+	ts->tv_sec += total_nsec / 1000000000L;
+	ts->tv_nsec = total_nsec % 1000000000L;
 }
