@@ -61,7 +61,7 @@ t_node	create_node(t_thread *tid)
 		node = (t_node){tid->thread_id,
 			tid->compile_start + tid->arg->burnout, counter};
 	else
-		node = (t_node){tid->thread_id, counter, 0};
+		node = (t_node){tid->thread_id, -counter, 0};
 	pthread_mutex_unlock(&tid->table->active_lock);
 	return (node);
 }
