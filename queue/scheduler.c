@@ -12,60 +12,39 @@
 
 #include "codexion.h"
 
-bool	can_take_both(t_thread *tid, t_dongle *a, t_dongle *b)
+static bool	can_take(t_thread *tid, t_dongle *d)
 {
 	int	cooldown;
 
-	if (a->thread_queue.size == 0 || b->thread_queue.size == 0)
-		return (false);
 	cooldown = measure_time(&tid->table->program_start);
-	return (a->thread_id == -1 && b->thread_id == -1
-		&& a->thread_queue.heap[0].tid == tid->thread_id
-		&& b->thread_queue.heap[0].tid == tid->thread_id
-		&& cooldown >= a->available_at
-		&& cooldown >= b->available_at);
+	return (d->thread_id == -1
+		&& d->thread_queue.heap[0].tid == tid->thread_id
+		&& cooldown >= d->available_at);
 }
 
-void	lock_pair(t_dongle *a, t_dongle *b)
+void	request_dongle(t_thread *tid, t_dongle *d)
 {
-	if (a < b)
-	{
-		pthread_mutex_lock(&a->lock);
-		pthread_mutex_lock(&b->lock);
-	}
-	else
-	{
-		pthread_mutex_lock(&b->lock);
-		pthread_mutex_lock(&a->lock);
-	}
-}
+	t_node			new_node;
+	struct timespec	ts;
 
-int	try_grab(t_thread *tid, t_dongle *a, t_dongle *b)
-{
-	if (!can_take_both(tid, a, b))
-		return (0);
-	a->thread_id = tid->thread_id;
-	b->thread_id = tid->thread_id;
-	pop(&a->thread_queue);
-	pop(&b->thread_queue);
-	return (1);
-}
-
-void	request_both_dongles(t_thread *tid, t_dongle *a, t_dongle *b)
-{
-	t_node	n;
-	int		granted;
-
-	n = create_node(tid);
-	set_queue_state(a, b, n, 1);
-	granted = wait_until_granted(tid, a, b);
-	if (granted)
+	pthread_mutex_lock(&d->lock);
+	new_node = create_node(tid);
+	insert(&d->thread_queue, new_node);
+	while (!can_take(tid, d))
 	{
-		print_log(tid, "has taken a dongle");
-		print_log(tid, "has taken a dongle");
+		if (is_finished(tid))
+		{
+			delete_value(&d->thread_queue, new_node);
+			pthread_mutex_unlock(&d->lock);
+			return ;
+		}
+		make_deadline(&ts, 1);
+		pthread_cond_timedwait(&d->cond, &d->lock, &ts);
 	}
-	else
-		set_queue_state(a, b, n, 0);
+	d->thread_id = tid->thread_id;
+	pop(&d->thread_queue);
+	pthread_mutex_unlock(&d->lock);
+	print_log(tid, "has taken a dongle");
 }
 
 void	release_dongles(t_dongle *d, t_thread *tid)
