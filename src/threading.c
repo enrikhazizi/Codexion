@@ -65,10 +65,16 @@ int	create_threads(t_arg *args, t_table *table,
 	long	t;
 	int		rc;
 
+	table->threads = data;
 	t = 0;
 	while (t < args->n_coders)
 	{
 		allocated_values(t, data, args, table);
+		t++;
+	}
+	t = 0;
+	while (t < args->n_coders)
+	{
 		rc = pthread_create(&table->coders[t], NULL, main_function, &data[t]);
 		if (rc)
 			return (1);

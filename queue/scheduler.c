@@ -6,53 +6,72 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/31 23:23:11 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/04 21:49:27 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/05 00:17:27 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-static bool	can_take(t_thread *tid, t_dongle *d)
+bool	can_take(t_thread *tid, t_dongle *d)
 {
 	int	cooldown;
 
 	cooldown = measure_time(&tid->table->program_start);
 	return (d->thread_id == -1
+		&& d->thread_queue.size > 0
 		&& d->thread_queue.heap[0].tid == tid->thread_id
 		&& cooldown >= d->available_at);
 }
 
-void	request_dongle(t_thread *tid, t_dongle *d)
+static int	get_burnout(t_thread *tid)
 {
-	t_node			new_node;
-	struct timespec	ts;
+	int	deadline;
 
-	pthread_mutex_lock(&d->lock);
-	new_node = create_node(tid);
-	insert(&d->thread_queue, new_node);
-	while (!can_take(tid, d))
-	{
-		if (is_finished(tid))
-		{
-			delete_value(&d->thread_queue, new_node);
-			pthread_mutex_unlock(&d->lock);
-			return ;
-		}
-		make_deadline(&ts, 1);
-		pthread_cond_timedwait(&d->cond, &d->lock, &ts);
-	}
-	d->thread_id = tid->thread_id;
-	pop(&d->thread_queue);
-	pthread_mutex_unlock(&d->lock);
-	print_log(tid, "has taken a dongle");
+	pthread_mutex_lock(&tid->table->active_lock);
+	deadline = tid->compile_start + tid->arg->burnout;
+	pthread_mutex_unlock(&tid->table->active_lock);
+	return (deadline);
 }
 
-void	release_dongles(t_dongle *d, t_thread *tid)
+int	is_priority(t_thread *tid)
+{
+	int			n;
+	int			idx;
+	int			my_time;
+	t_thread	*all;
+
+	if (strcmp(tid->arg->scheduler, "edf") != 0)
+		return (1);
+	n = tid->arg->n_coders;
+	idx = tid->thread_id - 1;
+	all = tid->table->threads;
+	my_time = get_burnout(tid);
+	if (get_burnout(&all[(idx - 1 + n) % n]) < my_time)
+		return (0);
+	if (get_burnout(&all[(idx + 1) % n]) < my_time)
+		return (0);
+	return (1);
+}
+
+void	get_dongle_order(t_thread *tid, t_dongle **first,
+	t_dongle **second)
+{
+	if (tid->thread_id == 1)
+	{
+		*first = tid->dongle_left;
+		*second = tid->dongle_right;
+	}
+	else
+	{
+		*first = tid->dongle_right;
+		*second = tid->dongle_left;
+	}
+}
+
+void	enqueue_dongle(t_thread *tid, t_dongle *d, t_node node)
 {
 	pthread_mutex_lock(&d->lock);
-	d->thread_id = -1;
-	pthread_cond_broadcast(&d->cond);
-	d->available_at = (measure_time(&tid->table->program_start)
-			+ tid->arg->dongle_cooldown);
+	insert(&d->thread_queue, node);
 	pthread_mutex_unlock(&d->lock);
+	(void)tid;
 }

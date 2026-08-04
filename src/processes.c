@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:31 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/04 18:46:13 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/05 00:10:00 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,16 +16,13 @@ void	compile(t_thread *tid)
 {
 	if (tid->dongle_left == tid->dongle_right)
 		return ;
-	if (tid->thread_id == tid->arg->n_coders)
-	{
-		request_dongle(tid, tid->dongle_left);
-		request_dongle(tid, tid->dongle_right);
-	}
-	else
-	{
-		request_dongle(tid, tid->dongle_right);
-		request_dongle(tid, tid->dongle_left);
-	}
+	while (!is_finished(tid) && !is_priority(tid))
+		usleep(500);
+	if (is_finished(tid))
+		return ;
+	take_dongles(tid);
+	if (is_finished(tid))
+		return ;
 	pthread_mutex_lock(&tid->table->active_lock);
 	tid->compile_start = measure_time(&tid->table->program_start);
 	pthread_mutex_unlock(&tid->table->active_lock);
@@ -59,6 +56,8 @@ void	*main_function(void *data)
 	t_thread	*tid;
 
 	tid = (t_thread *)data;
+	if (tid->thread_id % 2 == 0)
+		usleep(5000);
 	while (!is_finished(tid))
 	{
 		compile(tid);
