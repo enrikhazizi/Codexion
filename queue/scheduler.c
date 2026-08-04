@@ -42,17 +42,15 @@ void	lock_pair(t_dongle *a, t_dongle *b)
 
 int	try_grab(t_thread *tid, t_dongle *a, t_dongle *b)
 {
-	t_node	na;
-	t_node	nb;
+	t_node	n;
 
-	na = create_node(tid);
-	nb = create_node(tid);
-	insert(&a->thread_queue, na);
-	insert(&b->thread_queue, nb);
+	n = create_node(tid);
+	insert(&a->thread_queue, n);
+	insert(&b->thread_queue, n);
 	if (!can_take_both(tid, a, b))
 	{
-		delete_value(&a->thread_queue, na);
-		delete_value(&b->thread_queue, nb);
+		delete_value(&a->thread_queue, n);
+		delete_value(&b->thread_queue, n);
 		return (0);
 	}
 	a->thread_id = tid->thread_id;

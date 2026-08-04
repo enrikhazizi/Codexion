@@ -61,7 +61,7 @@ int	parse_args(int ac, char **av)
 			return (1);
 		i++;
 	}
-	if (strcmp("edf", av[8]) != 0 && strcmp("fifo", av[8]) != 0)
+	if (strcmp("edf", av[8]) != 0 && strcmp("lifo", av[8]) != 0)
 	{
 		fprintf(stderr, "Error: Input valid strategy\n");
 		return (1);
