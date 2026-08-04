@@ -94,8 +94,12 @@ int				measure_time(struct timespec *time);
 void			cleanup(t_thread *data, t_table *table);
 int				is_finished(t_thread *tid);
 t_node			create_node(t_thread *tid);
+void			set_queue_state(t_dongle *a, t_dongle *b, t_node n, int add);
+int				wait_until_granted(t_thread *tid, t_dongle *a, t_dongle *b);
 int				higher_priority(t_node a, t_node b);
 bool			can_take_both(t_thread *tid, t_dongle *a, t_dongle *b);
+void			lock_pair(t_dongle *a, t_dongle *b);
+int				try_grab(t_thread *tid, t_dongle *a, t_dongle *b);
 void			make_deadline(struct timespec *ts, int ms_from_now);
 // Priority queue
 void			swap(t_node *a, t_node *b);

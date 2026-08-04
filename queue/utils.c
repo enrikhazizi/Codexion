@@ -29,6 +29,25 @@ void	init_heap(t_heap *queue, int size)
 		return ;
 }
 
+int	measure_time(struct timespec *time)
+{
+	struct timespec	now;
+
+	clock_gettime(CLOCK_MONOTONIC, &now);
+	return ((now.tv_sec - time->tv_sec) * 1000
+		+ (now.tv_nsec - time->tv_nsec) / 1000000);
+}
+
+void	make_deadline(struct timespec *ts, int ms_from_now)
+{
+	long	total_nsec;
+
+	clock_gettime(CLOCK_REALTIME, ts);
+	total_nsec = ts->tv_nsec + (long)ms_from_now * 1000000L;
+	ts->tv_sec += total_nsec / 1000000000L;
+	ts->tv_nsec = total_nsec % 1000000000L;
+}
+
 void	print_log(t_thread *tid, char *msg)
 {
 	int	time;

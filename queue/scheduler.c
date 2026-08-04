@@ -53,45 +53,21 @@ int	try_grab(t_thread *tid, t_dongle *a, t_dongle *b)
 
 void	request_both_dongles(t_thread *tid, t_dongle *a, t_dongle *b)
 {
-	struct timespec	ts;
-	t_node			n;
-	int				granted;
+	t_node	n;
+	int		granted;
 
 	n = create_node(tid);
-	lock_pair(a, b);
-	insert(&a->thread_queue, n);
-	insert(&b->thread_queue, n);
-	pthread_mutex_unlock(&a->lock);
-	pthread_mutex_unlock(&b->lock);
-	granted = 0;
-	while (!is_finished(tid) && !granted)
-	{
-		lock_pair(a, b);
-		granted = try_grab(tid, a, b);
-		pthread_mutex_unlock(&a->lock);
-		pthread_mutex_unlock(&b->lock);
-		if (!granted)
-		{
-			make_deadline(&ts, 1);
-			pthread_mutex_lock(&a->lock);
-			pthread_cond_timedwait(&a->cond, &a->lock, &ts);
-			pthread_mutex_unlock(&a->lock);
-		}
-	}
+	set_queue_state(a, b, n, 1);
+	granted = wait_until_granted(tid, a, b);
 	if (granted)
 	{
 		print_log(tid, "has taken a dongle");
 		print_log(tid, "has taken a dongle");
 	}
 	else
-	{
-		lock_pair(a, b);
-		delete_value(&a->thread_queue, n);
-		delete_value(&b->thread_queue, n);
-		pthread_mutex_unlock(&a->lock);
-		pthread_mutex_unlock(&b->lock);
-	}
+		set_queue_state(a, b, n, 0);
 }
+
 void	release_dongles(t_dongle *d, t_thread *tid)
 {
 	pthread_mutex_lock(&d->lock);

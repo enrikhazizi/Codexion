@@ -18,6 +18,7 @@ int	higher_priority(t_node a, t_node b)
 		return (a.tie < b.tie);
 	return (a.value < b.value);
 }
+
 void	heapify(t_heap *queue, int i)
 {
 	int		smallest;
