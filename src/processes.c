@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/26 23:50:31 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/10 18:46:35 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/10 19:02:43 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,6 @@ void	compile(t_thread *tid)
 {
 	if (tid->dongle_left == tid->dongle_right)
 		return ;
-	while (!is_finished(tid) && !is_priority(tid))
-		usleep(500);
 	if (is_finished(tid))
 		return ;
 	take_dongles(tid);
