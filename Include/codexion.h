@@ -114,7 +114,6 @@ t_node			pop(t_heap *queue);
 
 void			release_dongles(t_dongle *d, t_thread *tid);
 void			take_dongles(t_thread *tid);
-int				is_priority(t_thread *tid);
 // Parser function
 t_arg			arguments(char **arg_str);
 int				parse_args(int ac, char **av);

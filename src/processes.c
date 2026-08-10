@@ -16,8 +16,6 @@ void	compile(t_thread *tid)
 {
 	if (tid->dongle_left == tid->dongle_right)
 		return ;
-	while (!is_finished(tid) && !is_priority(tid))
-		usleep(500);
 	if (is_finished(tid))
 		return ;
 	take_dongles(tid);
