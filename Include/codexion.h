@@ -6,7 +6,7 @@
 /*   By: ehazizi <enrik.hazizi@learner.42.tech>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 00:00:12 by ehazizi           #+#    #+#             */
-/*   Updated: 2026/08/05 00:17:14 by ehazizi          ###   ########.fr       */
+/*   Updated: 2026/08/10 18:49:43 by ehazizi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,6 @@ int				higher_priority(t_node a, t_node b);
 void			make_deadline(struct timespec *ts, int ms_from_now);
 void			release_dongles(t_dongle *d, t_thread *tid);
 void			acquire_dongle(t_thread *tid, t_dongle *d);
-void			request_dongle(t_thread *tid, t_dongle *d);
 bool			can_take(t_thread *tid, t_dongle *d);
 void			enqueue_dongle(t_thread *tid, t_dongle *d, t_node node);
 void			get_dongle_order(t_thread *tid, t_dongle **first,
@@ -113,7 +112,6 @@ void			delete_value(t_heap *queue, t_node value);
 void			heapify(t_heap *queue, int i);
 t_node			pop(t_heap *queue);
 
-void			request_dongle(t_thread *tid, t_dongle *d);
 void			release_dongles(t_dongle *d, t_thread *tid);
 void			take_dongles(t_thread *tid);
 int				is_priority(t_thread *tid);

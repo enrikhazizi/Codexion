@@ -34,15 +34,6 @@ void	acquire_dongle(t_thread *tid, t_dongle *d)
 	print_log(tid, "has taken a dongle");
 }
 
-void	request_dongle(t_thread *tid, t_dongle *d)
-{
-	t_node	node;
-
-	node = create_node(tid);
-	enqueue_dongle(tid, d, node);
-	acquire_dongle(tid, d);
-}
-
 void	take_dongles(t_thread *tid)
 {
 	t_dongle	*first;
